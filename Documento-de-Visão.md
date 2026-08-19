@@ -1,22 +1,20 @@
-# Documento de Visão — Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim
+# 1. Introdução
 
-## 1. Introdução
-
-### 1.1 Contexto
+## 1.1 Contexto
 
 A gestão do estoque da cozinha do IFPE Campus Belo Jardim envolve o acompanhamento de diversos tipos de alimentos, insumos e produtos utilizados diariamente na preparação das refeições. Atualmente, esse processo exige o controle das entradas e saídas de produtos, acompanhamento de quantidades disponíveis, registro dos valores dos itens, controle de notas de recebimento e organização de documentos relacionados ao setor.
 
-Além dos produtos adquiridos externamente, a cozinha também recebe alimentos provenientes da produção interna do campus e da Agroindústria, como leite, ovos, queijos, iogurtes, carnes, hortaliças e outros produtos. Esses recebimentos possuem particularidades, como o registro das quantidades entregues e a necessidade de validação ou assinatura do nutricionista responsável em determinadas notas.
+Além dos produtos adquiridos externamente, a cozinha também recebe alimentos provenientes da produção interna do campus, como leite, ovos, queijos, iogurtes, carnes, hortaliças e outros produtos. Esses recebimentos possuem particularidades, como o registro das quantidades entregues e a necessidade de validação ou assinatura do nutricionista responsável em determinadas notas.
 
 A ausência de um sistema centralizado pode dificultar o acompanhamento do estoque disponível, a rastreabilidade das movimentações, a consulta a documentos e notas, o levantamento dos custos dos produtos e a consolidação das informações ao final de cada período.
 
 Diante desse cenário, propõe-se o desenvolvimento de uma plataforma web para centralizar e organizar a gestão do estoque da cozinha, permitindo maior controle sobre os produtos, movimentações, custos, produção interna e documentos relacionados ao setor.
 
-### 1.2 Visão Geral do Projeto
+## 1.2 Visão Geral do Projeto
 
 O projeto visa desenvolver um **Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim**, responsável pelo gerenciamento das entradas e saídas de alimentos e demais produtos utilizados pelo setor.
 
-A plataforma permitirá cadastrar produtos, registrar movimentações de estoque, acompanhar quantidades disponíveis e armazenar informações referentes aos valores dos itens. Também deverá possibilitar o controle dos produtos recebidos da Agroindústria e de outras áreas de produção interna do campus, registrando sua origem, quantidade e documentação associada.
+A plataforma permitirá cadastrar produtos, registrar movimentações de estoque, acompanhar quantidades disponíveis e armazenar informações referentes aos valores dos itens. Também deverá possibilitar o controle dos produtos recebidos da Agroindústria e Agropecuária, registrando sua origem, quantidade e documentação associada.
 
 O sistema contará ainda com funcionalidades para gerenciamento de notas e documentos, permitindo armazenar os registros relacionados aos recebimentos e identificar aqueles que necessitam da validação ou assinatura do nutricionista responsável.
 
@@ -24,13 +22,13 @@ A partir das informações registradas, a plataforma poderá gerar relatórios p
 
 ---
 
-## 2. Objetivos do Projeto
+# 2. Objetivos do Projeto
 
-### 2.1 Objetivo Geral
+## 2.1 Objetivo Geral
 
 Desenvolver uma plataforma web para centralizar e facilitar o controle do estoque da cozinha do IFPE Campus Belo Jardim, permitindo o acompanhamento das entradas e saídas de produtos, quantidades disponíveis, custos, recebimentos provenientes da produção interna, notas e documentos relacionados às atividades do setor.
 
-### 2.2 Objetivos Específicos (SMART)
+## 2.2 Objetivos Específicos (SMART)
 
 | Objetivo | Descrição |
 |---|---|
@@ -42,7 +40,7 @@ Desenvolver uma plataforma web para centralizar e facilitar o controle do estoqu
 
 ---
 
-## 3. Justificativa do Projeto
+# 3. Justificativa do Projeto
 
 A implementação de um sistema para o gerenciamento do estoque da cozinha permitirá maior organização e rastreabilidade das informações relacionadas aos produtos utilizados no setor.
 
@@ -61,25 +59,22 @@ Entre os principais benefícios esperados estão:
 
 ---
 
-## 4. Stakeholders
+# 4. Stakeholders
 
-### 4.1 Identificação de Stakeholders
+## 4.1 Identificação de Stakeholders
 
 | Stakeholder | Descrição | Interesses |
 |---|---|---|
 | **Nutricionista** | Profissional responsável pelo acompanhamento das atividades da cozinha e pela validação de determinados recebimentos e documentos. | Acompanhar estoque, recebimentos, quantidades, documentos e notas, além de possuir informações consolidadas para controle do setor. |
 | **Equipe da cozinha** | Profissionais que utilizam diariamente os produtos armazenados e participam das movimentações do estoque. | Registrar e consultar entradas, saídas e disponibilidade dos produtos de maneira simples e rápida. |
-| **Responsável pelo estoque** | Usuário responsável diretamente pela organização e acompanhamento dos produtos armazenados. | Conhecer o saldo atual dos produtos, acompanhar movimentações e evitar falta ou inconsistências no estoque. |
 | **Agroindústria** | Setor do campus responsável por fornecer determinados alimentos e produtos para a cozinha. | Registrar e comprovar as entregas realizadas, juntamente com as respectivas quantidades e documentos. |
-| **Setores de produção interna** | Áreas responsáveis pela produção de alimentos como leite, ovos, carnes, hortaliças e derivados. | Garantir que os produtos destinados à cozinha tenham suas quantidades e origens corretamente registradas. |
 | **Gestão do campus** | Responsáveis administrativos que podem necessitar de informações consolidadas sobre estoque, consumo e valores. | Obter relatórios e informações que apoiem o planejamento e acompanhamento dos recursos utilizados na cozinha. |
-| **Desenvolvedores** | Equipe responsável pela análise, desenvolvimento, testes e manutenção da plataforma. | Desenvolver uma solução funcional, segura e adequada às necessidades dos usuários. |
 
 ---
 
-## 5. Escopo do Projeto
+# 5. Escopo do Projeto
 
-### 5.1 Escopo — Inclusões
+## 5.1 Escopo — Inclusões
 
 O escopo inicial do sistema contempla:
 
@@ -111,7 +106,7 @@ O escopo inicial do sistema contempla:
   - produtos provenientes da produção interna.
 - **Controle de usuários:** gerenciamento dos usuários autorizados a acessar e utilizar as funcionalidades da plataforma.
 
-### 5.2 Escopo — Exclusões
+## 5.2 Escopo — Exclusões
 
 Neste primeiro momento, não fazem parte do escopo inicial:
 
@@ -125,17 +120,17 @@ Neste primeiro momento, não fazem parte do escopo inicial:
 
 ---
 
-## 6. Principais Funcionalidades
+# 6. Principais Funcionalidades
 
-### 6.1 Gestão de Produtos
+## 6.1 Gestão de Produtos
 
 Permitirá cadastrar e manter as informações dos produtos utilizados pela cozinha, como nome, categoria, unidade de medida e valor de referência.
 
-### 6.2 Gestão de Estoque
+## 6.2 Gestão de Estoque
 
 Responsável por registrar entradas e saídas, calcular o saldo disponível e manter o histórico das movimentações realizadas.
 
-### 6.3 Produção Interna
+## 6.3 Produção Interna
 
 Permitirá registrar alimentos provenientes das áreas produtivas do próprio campus, identificando:
 
@@ -148,7 +143,7 @@ Permitirá registrar alimentos provenientes das áreas produtivas do próprio ca
 - observações;
 - documento ou nota relacionada.
 
-### 6.4 Gestão de Notas
+## 6.4 Gestão de Notas
 
 Permitirá registrar as notas referentes aos produtos recebidos, principalmente aqueles provenientes da Agroindústria.
 
@@ -169,11 +164,11 @@ Os possíveis status poderão ser definidos posteriormente com o cliente, por ex
 - Validada/Assinada;
 - Cancelada.
 
-### 6.5 Gestão de Documentos
+## 6.5 Gestão de Documentos
 
 Permitirá armazenar e organizar arquivos associados às atividades da cozinha, podendo relacioná-los a uma nota, movimentação ou recebimento.
 
-### 6.6 Relatórios
+## 6.6 Relatórios
 
 Permitirá gerar relatórios das movimentações realizadas em determinado período, principalmente mensalmente.
 
@@ -192,7 +187,7 @@ Entre os dados que poderão ser apresentados estão:
 
 ---
 
-## 7. Regras de Negócio Iniciais
+# 7. Regras de Negócio Iniciais
 
 Com base na primeira conversa com o cliente, algumas regras iniciais podem ser consideradas:
 
@@ -210,7 +205,7 @@ Com base na primeira conversa com o cliente, algumas regras iniciais podem ser c
 
 ---
 
-## 8. Premissas e Pontos a Validar com o Cliente
+# 8. Premissas e Pontos a Validar com o Cliente
 
 Como este documento foi elaborado a partir de uma primeira conversa de levantamento, alguns pontos ainda precisam ser detalhados nas próximas reuniões:
 
@@ -237,7 +232,7 @@ Como este documento foi elaborado a partir de uma primeira conversa de levantame
 
 ---
 
-## 9. Conclusão
+# 9. Conclusão
 
 O desenvolvimento do **Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim** busca centralizar e digitalizar atividades relacionadas ao gerenciamento dos alimentos e produtos utilizados pela cozinha.
 

@@ -18,11 +18,3 @@ Além da identificação das ameaças através do STRIDE, as vulnerabilidades en
 A validação técnica será apoiada por ferramentas de análise de código, dependências e desempenho, incluindo **Horusec**, **Dependabot** e **k6**.
 
 ---
-
-# 2. Diagrama de Modelagem de Ameaças
-
-O diagrama de ameaças deverá representar os principais componentes do sistema e seus fluxos de comunicação.
-
-A modelagem poderá ser realizada utilizando a ferramenta **OWASP Threat Dragon**.
-
-### 2.1 Componentes Principais

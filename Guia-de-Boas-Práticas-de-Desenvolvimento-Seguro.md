@@ -284,7 +284,7 @@ O sistema não deverá permitir que usuários utilizem caminhos manipulados para
 
 ---
 
-#### 4.3.8 Tratamento de Erros
+### 4.3.8 Tratamento de Erros
 
 Mensagens de erro apresentadas ao usuário não deverão expor informações internas como:
 
@@ -314,7 +314,7 @@ Os detalhes técnicos poderão ser armazenados de forma segura nos logs.
 
 ---
 
-#### 4.3.9 Gestão de Secrets
+### 4.3.9 Gestão de Secrets
 
 Informações sensíveis não deverão ser armazenadas diretamente no código-fonte.
 
@@ -351,7 +351,7 @@ O `.gitignore` deverá conter:
 
 ---
 
-#### 4.3.10 CORS
+### 4.3.10 CORS
 
 O backend deverá possuir uma política de CORS restritiva.
 
@@ -423,7 +423,7 @@ A descoberta de uma vulnerabilidade deverá gerar uma análise antes da integra�
 
 A aplicação deverá possuir testes funcionais e de segurança antes de sua disponibilização.
 
-### 7.1 Testes de Controle de Acesso
+## 7.1 Testes de Controle de Acesso
 
 Deverão ser realizados testes verificando:
 
@@ -798,7 +798,7 @@ Durante a implantação deverão ser seguidas as seguintes práticas:
 
 ---
 
-## 16. Recomendações Finais
+# 16. Recomendações Finais
 
 Recomenda-se que a segurança seja tratada como uma responsabilidade contínua durante todo o desenvolvimento e manutenção da aplicação.
 
@@ -819,7 +819,7 @@ A adição de uma nova funcionalidade deverá considerar também seus impactos d
 
 ---
 
-## 17. Conclusão
+# 17. Conclusão
 
 O desenvolvimento seguro do **Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim** é essencial para garantir que as informações institucionais, movimentações de estoque, documentos e dados dos usuários sejam tratados de maneira adequada.
 

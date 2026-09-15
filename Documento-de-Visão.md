@@ -1,243 +1,158 @@
 # 1. Introdução
-
+ 
 ## 1.1 Contexto
-
-A gestão do estoque da cozinha do IFPE Campus Belo Jardim envolve o acompanhamento de diversos tipos de alimentos, insumos e produtos utilizados diariamente na preparação das refeições. Atualmente, esse processo exige o controle das entradas e saídas de produtos, acompanhamento de quantidades disponíveis, registro dos valores dos itens, controle de notas de recebimento e organização de documentos relacionados ao setor.
-
-Além dos produtos adquiridos externamente, a cozinha também recebe alimentos provenientes da produção interna do campus, como leite, ovos, queijos, iogurtes, carnes, hortaliças e outros produtos. Esses recebimentos possuem particularidades, como o registro das quantidades entregues e a necessidade de validação ou assinatura do nutricionista responsável em determinadas notas.
-
-A ausência de um sistema centralizado pode dificultar o acompanhamento do estoque disponível, a rastreabilidade das movimentações, a consulta a documentos e notas, o levantamento dos custos dos produtos e a consolidação das informações ao final de cada período.
-
-Diante desse cenário, propõe-se o desenvolvimento de uma plataforma web para centralizar e organizar a gestão do estoque da cozinha, permitindo maior controle sobre os produtos, movimentações, custos, produção interna e documentos relacionados ao setor.
-
+ 
+A gestão do estoque da cozinha do IFPE Campus Belo Jardim envolve o acompanhamento de diversos tipos de alimentos, insumos e produtos utilizados diariamente na preparação das refeições. O processo abrange o controle das entradas e saídas de produtos, o acompanhamento das quantidades disponíveis em diferentes locais de armazenamento, o registro dos valores dos itens e o controle das datas de validade.
+ 
+Além dos produtos adquiridos externamente, a cozinha também recebe alimentos provenientes da produção interna do campus — como leite, ovos, queijos, iogurtes, carnes e hortaliças — identificados por setor de origem, quantidade, data de recebimento e responsável.
+ 
+O sistema também contempla o planejamento de cardápio por refeição, com o detalhamento de ingredientes por porção individual, permitindo à equipe de nutrição projetar o consumo de insumos a partir do número de pessoas atendidas.
+ 
+A ausência de um sistema centralizado dificulta o acompanhamento do estoque disponível, o controle de validade dos produtos, a emissão de alertas de reposição, a rastreabilidade das movimentações entre diferentes locais de armazenamento e a consolidação das informações ao final de cada período.
+ 
 ## 1.2 Visão Geral do Projeto
-
-O projeto visa desenvolver um **Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim**, responsável pelo gerenciamento das entradas e saídas de alimentos e demais produtos utilizados pelo setor.
-
-A plataforma permitirá cadastrar produtos, registrar movimentações de estoque, acompanhar quantidades disponíveis e armazenar informações referentes aos valores dos itens. Também deverá possibilitar o controle dos produtos recebidos da Agroindústria e Agropecuária, registrando sua origem, quantidade e documentação associada.
-
-O sistema contará ainda com funcionalidades para gerenciamento de notas e documentos, permitindo armazenar os registros relacionados aos recebimentos e identificar aqueles que necessitam da validação ou assinatura do nutricionista responsável.
-
-A partir das informações registradas, a plataforma poderá gerar relatórios periódicos, principalmente mensais, apresentando dados como entradas, saídas, saldo de estoque, produtos recebidos da produção interna e valores envolvidos nas movimentações.
-
----
-
+ 
+O projeto consiste no desenvolvimento de um Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim, responsável pelo gerenciamento das entradas e saídas de alimentos e demais produtos utilizados pelo setor.
+ 
+A plataforma permite cadastrar produtos com categoria e unidade de medida, registrar movimentações de estoque distribuídas entre múltiplos locais de armazenamento, controlar datas de validade e emitir alertas de estoque baixo e de vencimento. O sistema também oferece planejamento de cardápio por refeição, com projeção de consumo de insumos, e geração de relatórios mensais exportáveis em PDF e/ou Excel, com gráficos de consumo por período personalizável.
+ 
+O acesso à plataforma é realizado por meio de autenticação com conta Google, integrada a um controle de acesso baseado em perfis.
+ 
 # 2. Objetivos do Projeto
-
+ 
 ## 2.1 Objetivo Geral
-
-Desenvolver uma plataforma web para centralizar e facilitar o controle do estoque da cozinha do IFPE Campus Belo Jardim, permitindo o acompanhamento das entradas e saídas de produtos, quantidades disponíveis, custos, recebimentos provenientes da produção interna, notas e documentos relacionados às atividades do setor.
-
+ 
+Desenvolver uma plataforma web para centralizar e facilitar o controle do estoque da cozinha do IFPE Campus Belo Jardim, permitindo o acompanhamento das entradas e saídas de produtos, das quantidades disponíveis por local de armazenamento, das datas de validade, dos custos, do planejamento de cardápio, dos recebimentos provenientes da produção interna e da geração de relatórios consolidados.
+ 
 ## 2.2 Objetivos Específicos (SMART)
-
+ 
 | Objetivo | Descrição |
 |---|---|
-| **Específico** | Desenvolver uma plataforma que permita cadastrar produtos, registrar entradas e saídas do estoque, controlar quantidades, valores, origem dos produtos, notas e documentos relacionados à cozinha. |
-| **Mensurável** | Permitir que 100% das movimentações cadastradas no sistema sejam identificadas quanto ao produto, quantidade, tipo de movimentação, data e responsável, mantendo um histórico consultável. |
-| **Atingível** | Desenvolver inicialmente um MVP contemplando cadastro de produtos, movimentações de estoque, produção interna, controle de notas/documentos e geração de relatórios básicos. |
-| **Relevante** | Centralizar informações atualmente relacionadas a diferentes atividades da cozinha, facilitando o controle dos alimentos disponíveis, acompanhamento dos custos e rastreabilidade dos produtos recebidos. |
-| **Temporal** | Entregar as funcionalidades essenciais do MVP dentro do período definido para desenvolvimento do projeto, realizando posteriormente testes e validações com os usuários responsáveis pela cozinha. |
-
----
-
+| Específico | Desenvolver uma plataforma que permita autenticação via Google, cadastro de produtos, controle de estoque por local de armazenamento, controle de validade, planejamento de cardápio e geração de relatórios exportáveis. |
+| Mensurável | Garantir que 100% das movimentações registradas no sistema sejam identificadas quanto ao produto, local, quantidade, tipo de movimentação, data e responsável, mantendo um histórico consultável. |
+| Atingível | Entregar o produto mínimo viável organizado em oito frentes de trabalho: autenticação, produtos, estoque, produção interna, validade e alertas, cardápio, relatórios, e infraestrutura/segurança. |
+| Relevante | Centralizar informações atualmente dispersas, apoiando o planejamento de cardápio, o controle de validade e a rastreabilidade dos produtos recebidos. |
+| Temporal | Entregar a fundação técnica e de segurança da plataforma na primeira etapa do projeto, com as demais funcionalidades entregues em ciclos subsequentes. |
+ 
 # 3. Justificativa do Projeto
-
-A implementação de um sistema para o gerenciamento do estoque da cozinha permitirá maior organização e rastreabilidade das informações relacionadas aos produtos utilizados no setor.
-
-Entre os principais benefícios esperados estão:
-
-- **Centralização das informações:** reunir em um único ambiente informações sobre produtos, movimentações, valores, notas e documentos.
-- **Controle das entradas e saídas:** registrar cada movimentação realizada no estoque, permitindo identificar quando determinado produto entrou ou foi utilizado.
-- **Acompanhamento do saldo de estoque:** disponibilizar a quantidade atual de cada produto com base nas movimentações registradas.
-- **Maior controle financeiro:** registrar o valor dos produtos recebidos ou adquiridos, possibilitando acompanhar os custos associados ao estoque.
-- **Controle da produção interna:** registrar alimentos provenientes das diferentes áreas produtivas do campus, como leite, ovos, queijo, iogurte, carnes, hortaliças e outros produtos.
-- **Rastreabilidade dos recebimentos:** identificar a origem dos produtos, a data de recebimento, a quantidade recebida e demais informações importantes.
-- **Controle de notas:** organizar as notas relacionadas aos produtos recebidos, inclusive aquelas provenientes da Agroindústria e que necessitam de validação ou assinatura do nutricionista.
-- **Organização documental:** armazenar documentos relacionados às atividades da cozinha e facilitar sua localização posteriormente.
-- **Geração de relatórios:** consolidar as informações do estoque em relatórios periódicos que auxiliem o acompanhamento das movimentações e dos custos.
-- **Apoio à tomada de decisão:** disponibilizar informações mais organizadas sobre consumo, estoque e recebimentos, auxiliando no planejamento das necessidades futuras da cozinha.
-
----
-
+ 
+A implementação do sistema proporciona maior organização e rastreabilidade das informações relacionadas aos produtos utilizados pela cozinha. Entre os principais benefícios esperados estão:
+ 
+- **Centralização das informações**, reunindo dados sobre produtos, movimentações, valores e planejamento de cardápio em um único ambiente.
+- **Controle de entradas e saídas**, com suporte a diferentes tipos de saída (consumo, perda, descarte e outros), permitindo maior precisão sobre o destino dos produtos.
+- **Acompanhamento do saldo de estoque** por produto e por local de armazenamento.
+- **Controle de validade**, com alertas automáticos de estoque baixo e de vencimento, priorizando itens perecíveis.
+- **Planejamento de cardápio**, com projeção de consumo de insumos a partir do número de pessoas atendidas.
+- **Rastreabilidade da produção interna**, identificando origem, quantidade e responsável por cada recebimento.
+- **Geração de relatórios consolidados**, exportáveis em PDF e/ou Excel, com gráficos de consumo por período.
+- **Apoio à tomada de decisão**, disponibilizando informações organizadas sobre consumo, estoque e planejamento futuro.
 # 4. Stakeholders
-
-## 4.1 Identificação de Stakeholders
-
+ 
 | Stakeholder | Descrição | Interesses |
 |---|---|---|
-| **Nutricionista** | Profissional responsável pelo acompanhamento das atividades da cozinha e pela validação de determinados recebimentos e documentos. | Acompanhar estoque, recebimentos, quantidades, documentos e notas, além de possuir informações consolidadas para controle do setor. |
-| **Equipe da cozinha** | Profissionais que utilizam diariamente os produtos armazenados e participam das movimentações do estoque. | Registrar e consultar entradas, saídas e disponibilidade dos produtos de maneira simples e rápida. |
-| **Agroindústria** | Setor do campus responsável por fornecer determinados alimentos e produtos para a cozinha. | Registrar e comprovar as entregas realizadas, juntamente com as respectivas quantidades e documentos. |
-| **Gestão do campus** | Responsáveis administrativos que podem necessitar de informações consolidadas sobre estoque, consumo e valores. | Obter relatórios e informações que apoiem o planejamento e acompanhamento dos recursos utilizados na cozinha. |
-
----
-
+| Administrador | Perfil técnico responsável pela gestão de usuários e permissões de acesso ao sistema. | Controlar quem acessa o sistema e com qual nível de permissão. |
+| Nutricionista | Responsável pelo planejamento de cardápio, projeções de consumo e acompanhamento do estoque. | Antecipar necessidades de compra e produção com base em dados consolidados. |
+| Equipe da cozinha | Utiliza diariamente os produtos armazenados e realiza o registro das movimentações, com foco em uso ágil em dispositivos móveis. | Registrar entradas e saídas de forma simples e rápida. |
+| Produção Interna | Setor do campus responsável por fornecer determinados alimentos à cozinha. | Ter suas entregas registradas com origem, quantidade e responsável. |
+| Gestão do Campus | Utiliza informações consolidadas sobre estoque, consumo e valores para fins de planejamento. | Obter relatórios exportáveis que apoiem decisões administrativas. |
+ 
 # 5. Escopo do Projeto
+ 
+## 5.1 Inclusões
+ 
+**Autenticação e Controle de Acesso**
+- Autenticação exclusivamente via conta Google (OAuth2/OIDC).
+- Controle de acesso baseado em perfis: `Administrador` (equipe técnica), `Nutricionista` e `Cozinha`.
+**Gestão de Produtos**
+- Cadastro de produtos com nome, categoria, unidade de medida e valor de referência.
+- Edição de informações do produto sem perda do histórico de movimentações.
+**Gestão de Estoque**
+- Registro de entradas, com produto, quantidade, data, origem, valor e, opcionalmente, foto do item recebido.
+- Controle por múltiplos locais de armazenamento (por exemplo, despensa e itens congelados ou refrigerados).
+- Registro de saídas categorizadas por tipo (consumo, perda, descarte ou outro).
+- Cálculo de saldo por produto e por local de armazenamento, com bloqueio de saldo negativo.
+- Histórico completo de movimentações para fins de rastreabilidade.
+- Definição de quantidade mínima de estoque por produto.
+**Produção Interna**
+- Registro de recebimentos com identificação do setor de origem, quantidade, data e responsável.
+**Controle de Validade e Alertas**
+- Registro de data de validade por entrada.
+- Alerta de estoque abaixo da quantidade mínima definida.
+- Alerta de vencimento, com prioridade para itens perecíveis.
+**Cardápio e Projeções**
+- Cadastro de cardápio por refeição, com ingredientes e quantidade definida por pessoa.
+- Projeção de consumo de insumos a partir do número de pessoas estimado para cada refeição.
+**Relatórios**
+- Relatório mensal consolidado, contemplando entradas, saídas, saldo final, valores e produção interna.
+- Exportação de relatórios em PDF e/ou Excel.
+- Gráfico de consumo com seleção de período personalizável.
+**Infraestrutura e Segurança**
+- Aplicação containerizada, orquestrada via Docker Compose.
+- Pipeline de integração contínua, contemplando lint, build, testes, geração e publicação de imagem.
+- Monitoramento de vulnerabilidades em dependências, sem tolerância a vulnerabilidades críticas ou altas.
+- Documentação técnica e de segurança do projeto.
 
-## 5.1 Escopo — Inclusões
-
-O escopo inicial do sistema contempla:
-
-- **Cadastro de produtos:** registro dos alimentos e demais itens existentes no estoque, incluindo nome, categoria, unidade de medida e demais informações necessárias.
-- **Registro de entradas:** registro dos produtos que entram no estoque, contendo informações como produto, quantidade, data, origem e valor.
-- **Registro de saídas:** controle dos produtos retirados do estoque para utilização na cozinha.
-- **Saldo de estoque:** cálculo da quantidade disponível de cada produto considerando suas entradas e saídas.
-- **Histórico de movimentações:** consulta às movimentações realizadas, possibilitando identificar quando, quanto e qual produto entrou ou saiu do estoque.
-- **Controle de valores:** registro do valor unitário e/ou total dos produtos, permitindo o acompanhamento dos custos envolvidos nas entradas do estoque.
-- **Controle de produção interna:** registro dos alimentos recebidos das áreas produtivas do campus, como:
-  - leite;
-  - ovos;
-  - queijo;
-  - iogurte;
-  - carnes;
-  - hortaliças;
-  - outros produtos produzidos internamente.
-- **Identificação da origem dos produtos:** diferenciação entre produtos adquiridos externamente, recebidos da Agroindústria ou provenientes de outros setores produtivos do campus.
-- **Controle de notas de recebimento:** cadastro das notas associadas aos produtos recebidos, incluindo data, produtos, quantidades e responsável.
-- **Controle de validação das notas:** identificação das notas que necessitam de assinatura ou validação do nutricionista e acompanhamento de seu status.
-- **Armazenamento de documentos:** possibilidade de anexar e consultar documentos relacionados ao estoque, recebimentos e atividades da cozinha.
-- **Consulta e filtros:** pesquisa de produtos e movimentações por critérios como período, produto, categoria, origem ou tipo de movimentação.
-- **Relatório mensal:** geração de relatório consolidado contendo informações como:
-  - produtos recebidos;
-  - produtos utilizados;
-  - quantidades movimentadas;
-  - saldo final;
-  - valores registrados;
-  - produtos provenientes da produção interna.
-- **Controle de usuários:** gerenciamento dos usuários autorizados a acessar e utilizar as funcionalidades da plataforma.
-
-## 5.2 Escopo — Exclusões
-
-Neste primeiro momento, não fazem parte do escopo inicial:
-
-- **Controle de fornecedores completo:** o sistema poderá registrar a origem de uma entrada, mas não contemplará inicialmente um módulo completo de gestão de fornecedores.
-- **Processo de compras e licitações:** o sistema não realizará processos licitatórios, cotações ou pedidos de compras.
-- **Gestão financeira institucional:** os valores registrados terão finalidade de acompanhamento do estoque e não substituirão sistemas oficiais de gestão financeira ou contábil do IFPE.
-- **Controle fiscal:** o sistema não será responsável pela emissão de notas fiscais ou pelo cumprimento de obrigações tributárias.
-- **Automação da produção agrícola ou agroindustrial:** o sistema registrará os produtos recebidos desses setores, mas não gerenciará todo o processo produtivo das respectivas áreas.
-- **Integração com sistemas institucionais:** integrações com sistemas administrativos já utilizados pelo IFPE não fazem parte do MVP e poderão ser avaliadas posteriormente.
-- **Previsão automática de consumo ou demanda:** análises preditivas para sugerir automaticamente compras ou quantidades futuras não serão contempladas inicialmente.
-
----
+## 5.2 Exclusões
+ 
+Não fazem parte do escopo desta fase do projeto:
+ 
+- Gestão de notas com validação e assinatura digital do nutricionista.
+- Controle de fornecedores completo, incluindo processos de compras e licitações.
+- Gestão financeira institucional oficial e controle fiscal.
+- Controle de orçamento mensal com definição de limites.
+- Automação do processo produtivo das áreas de produção interna e da agroindústria.
+- Integração com sistemas administrativos institucionais do IFPE.
+- Previsão automática de consumo ou demanda futura.
+- Notificações por e-mail ou push para os alertas de estoque e validade (recurso desejável para evolução futura).
 
 # 6. Principais Funcionalidades
-
-## 6.1 Gestão de Produtos
-
-Permitirá cadastrar e manter as informações dos produtos utilizados pela cozinha, como nome, categoria, unidade de medida e valor de referência.
-
-## 6.2 Gestão de Estoque
-
-Responsável por registrar entradas e saídas, calcular o saldo disponível e manter o histórico das movimentações realizadas.
-
-## 6.3 Produção Interna
-
-Permitirá registrar alimentos provenientes das áreas produtivas do próprio campus, identificando:
-
-- produto;
-- setor de origem;
-- quantidade recebida;
-- unidade de medida;
-- data de recebimento;
-- responsável;
-- observações;
-- documento ou nota relacionada.
-
-## 6.4 Gestão de Notas
-
-Permitirá registrar as notas referentes aos produtos recebidos, principalmente aqueles provenientes da Agroindústria.
-
-As notas poderão conter:
-
-- número ou identificação;
-- data;
-- origem;
-- produtos;
-- quantidade de cada produto;
-- documento anexado;
-- nutricionista responsável;
-- status da validação.
-
-Os possíveis status poderão ser definidos posteriormente com o cliente, por exemplo:
-
-- Pendente;
-- Validada/Assinada;
-- Cancelada.
-
-## 6.5 Gestão de Documentos
-
-Permitirá armazenar e organizar arquivos associados às atividades da cozinha, podendo relacioná-los a uma nota, movimentação ou recebimento.
-
-## 6.6 Relatórios
-
-Permitirá gerar relatórios das movimentações realizadas em determinado período, principalmente mensalmente.
-
-Entre os dados que poderão ser apresentados estão:
-
-- estoque inicial;
-- entradas do período;
-- saídas do período;
-- saldo final;
-- valor das entradas;
-- produtos mais utilizados;
-- produtos recebidos por produção interna;
-- quantidade recebida por setor de origem;
-- notas emitidas;
-- notas pendentes de validação.
-
----
-
-# 7. Regras de Negócio Iniciais
-
-Com base na primeira conversa com o cliente, algumas regras iniciais podem ser consideradas:
-
-1. Toda entrada de produto deverá informar pelo menos o produto, a quantidade e a data da movimentação.
-2. Toda saída deverá estar associada a um produto previamente cadastrado no sistema.
-3. Uma saída não deverá permitir que o saldo do produto se torne negativo, salvo caso o cliente determine posteriormente uma exceção.
-4. Cada movimentação deverá permanecer registrada no histórico para permitir rastreabilidade.
-5. Produtos provenientes da produção interna deverão ter sua origem identificada.
-6. Um recebimento poderá conter diferentes produtos e respectivas quantidades.
-7. Notas provenientes da Agroindústria poderão exigir validação ou assinatura do nutricionista responsável.
-8. Uma nota poderá estar vinculada a um ou mais produtos recebidos.
-9. Documentos poderão ser relacionados a notas ou movimentações específicas.
-10. O estoque atual deverá ser calculado considerando as entradas e saídas registradas no sistema.
-11. Os valores registrados nos produtos deverão ser utilizados para fins de acompanhamento e geração de relatórios, não representando necessariamente dados contábeis oficiais do IFPE.
-
----
-
-# 8. Premissas e Pontos a Validar com o Cliente
-
-Como este documento foi elaborado a partir de uma primeira conversa de levantamento, alguns pontos ainda precisam ser detalhados nas próximas reuniões:
-
-- Quem poderá cadastrar produtos?
-- Quem poderá registrar entradas e saídas?
-- Existe apenas um estoque ou diferentes locais de armazenamento?
-- Uma saída precisa informar para qual finalidade ou refeição o produto foi utilizado?
-- É necessário controlar validade dos alimentos?
-- É necessário controlar lote dos produtos?
-- É necessário registrar perdas, produtos vencidos ou descartados?
-- O sistema deverá avisar quando um produto estiver com estoque baixo?
-- Existe uma quantidade mínima definida para cada produto?
-- Como é calculado atualmente o valor dos produtos?
-- É necessário controlar orçamento mensal ou apenas registrar os valores dos produtos recebidos?
-- O orçamento possui um limite definido por mês ou por ano?
-- A produção interna possui algum documento específico que acompanha a entrega?
-- Quais setores do campus fornecem produtos para a cozinha?
-- A assinatura do nutricionista precisará ocorrer digitalmente dentro do sistema ou o sistema apenas armazenará uma nota já assinada?
-- Quais documentos precisam ser armazenados?
-- Existe algum padrão obrigatório para o relatório mensal?
-- O relatório precisa ser exportado em PDF, Excel ou ambos?
-- Por quanto tempo os documentos e movimentações deverão permanecer armazenados?
-- Existem diferentes níveis de acesso para nutricionista, estoque, cozinha e administração?
-
----
-
+ 
+## 6.1 Autenticação e Controle de Acesso
+Login realizado exclusivamente via conta Google. O acesso às funcionalidades do sistema é determinado pelo perfil associado ao usuário previamente cadastrado.
+ 
+## 6.2 Gestão de Produtos
+Cadastro e manutenção dos produtos utilizados pela cozinha, com categoria, unidade de medida e valor de referência.
+ 
+## 6.3 Gestão de Estoque
+Registro de entradas e saídas tipadas, distribuídas entre diferentes locais de armazenamento, com cálculo de saldo, histórico completo e bloqueio de saldo negativo.
+ 
+## 6.4 Produção Interna
+Registro de recebimentos provenientes das áreas produtivas do campus, com identificação de origem.
+ 
+## 6.5 Controle de Validade e Alertas
+Controle de datas de validade por entrada, com emissão de alertas de estoque baixo e de vencimento, priorizando itens perecíveis.
+ 
+## 6.6 Cardápio e Projeções
+Planejamento de cardápio por refeição, com cálculo de projeção de consumo de insumos com base no número de pessoas atendidas.
+ 
+## 6.7 Relatórios
+Geração de relatórios mensais consolidados, exportáveis em PDF e/ou Excel, e visualização de gráficos de consumo por período.
+ 
+## 6.8 Infraestrutura e Segurança
+Containerização da aplicação, pipeline de integração contínua e monitoramento contínuo de vulnerabilidades em dependências.
+ 
+# 7. Regras de Negócio
+ 
+- O saldo de um produto, por local de armazenamento, nunca pode ficar negativo.
+- Um produto não pode ser cadastrado sem unidade de medida.
+- Toda saída de estoque deve indicar um tipo (consumo, perda, descarte ou outro).
+- O setor de origem de um recebimento da produção interna é cadastrado dinamicamente, sem uma lista fixa predefinida.
+- A quantidade mínima de estoque de cada produto é definida manualmente por um responsável.
+- No planejamento de cardápio, a quantidade de cada ingrediente é definida por pessoa; a projeção de consumo resulta da multiplicação dessa quantidade pelo número de pessoas estimado.
+- O acesso ao sistema exige que o usuário já esteja previamente cadastrado com um perfil associado ao seu e-mail Google.
+- O perfil de Administrador é de uso técnico, destinado à equipe de desenvolvimento e infraestrutura, e não às atividades operacionais da cozinha.
+# 8. Premissas e Riscos
+ 
+Os seguintes pontos permanecem em aberto e serão detalhados ao longo do desenvolvimento, sem impedir o início da implementação das funcionalidades centrais:
+ 
+- Lista definitiva dos locais de armazenamento além dos já identificados.
+- Matriz detalhada de permissões por perfil, tela e ação.
+- Política de retenção de fotos anexadas aos registros de entrada.
+- Modelo de layout institucional para o relatório mensal, quando disponibilizado.
+- Prazo de retenção de documentos e movimentações no sistema.
+- Escopo e cronograma de implementação do controle de orçamento e do módulo de cardápio, priorizados para etapas posteriores do projeto.
 # 9. Conclusão
-
-O desenvolvimento do **Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim** busca centralizar e digitalizar atividades relacionadas ao gerenciamento dos alimentos e produtos utilizados pela cozinha.
-
-A plataforma permitirá controlar as entradas e saídas do estoque, acompanhar as quantidades disponíveis, registrar os valores dos produtos, gerenciar alimentos provenientes da produção interna, organizar notas de recebimento e armazenar documentos relacionados ao setor.
-
-Além de proporcionar maior organização e rastreabilidade, a geração de relatórios poderá facilitar o acompanhamento mensal das movimentações e dos recursos utilizados pela cozinha.
-
-Como o projeto ainda se encontra em fase inicial de levantamento, as próximas interações com o cliente serão fundamentais para validar os fluxos existentes, detalhar as regras de negócio e priorizar as funcionalidades que deverão fazer parte do MVP.
+ 
+O Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim centraliza e digitaliza o gerenciamento dos alimentos e produtos utilizados pela cozinha, contemplando controle de estoque por local de armazenamento, planejamento de cardápio, controle de validade e geração de relatórios. A autenticação via conta Google e o controle de acesso por perfis garantem que o uso do sistema seja seguro e adequado às responsabilidades de cada usuário.
+ 
+O desenvolvimento seguirá uma ordem de prioridade que privilegia inicialmente a autenticação, o cadastro de produtos e o controle de estoque, avançando em seguida para o controle de produção interna, validade e alertas, e por fim para o planejamento de cardápio, relatórios e controle financeiro.

@@ -20,7 +20,7 @@ A ferramenta **OWASP Threat Dragon** poderá ser utilizada para representar visu
 # 2. Diagrama de Modelagem de Ameaças
 
 A seguir, apresenta-se o diagrama de modelagem de ameaças:
-<img width="1645" height="956" alt="diagrama" src="https://github.com/user-attachments/assets/02290b5e-f82b-409b-8e96-84dfe6b9888d" />
+<img alt="diagrama" src="https://github.com/user-attachments/assets/02290b5e-f82b-409b-8e96-84dfe6b9888d" />
 
 ---
 

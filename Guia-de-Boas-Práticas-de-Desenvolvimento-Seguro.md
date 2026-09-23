@@ -1,830 +1,551 @@
-# 1. Introdução
+## 1. Introdução
 
-Este guia tem como objetivo estabelecer boas práticas de desenvolvimento seguro para o **Sistema de Gestão de Refeitório do IFPE Campus Belo Jardim**.
+Este guia tem como objetivo estabelecer boas práticas de desenvolvimento seguro para o sistema **Gestão de Refeitório do IFPE Campus Belo Jardim**.
 
-A aplicação será responsável pelo armazenamento e gerenciamento de informações relacionadas ao estoque da cozinha, incluindo produtos, movimentações de entrada e saída, valores, produção interna, notas, documentos e informações de usuários.
+Considerando que a aplicação manipula dados pessoais de usuários, informações de estoque, movimentações, notas e arquivos, este guia busca garantir a confidencialidade, integridade, disponibilidade, autenticidade e rastreabilidade das informações durante todo o ciclo de vida do sistema.
 
-Considerando que o sistema armazenará dados institucionais e informações relacionadas às operações realizadas pelos usuários, é necessário garantir a **confidencialidade, integridade, disponibilidade, autenticidade e rastreabilidade** das informações durante todo o ciclo de vida da aplicação.
+As orientações se aplicam ao frontend, backend, banco de dados, containers, infraestrutura, integrações externas e esteiras de CI/CD.
 
-As práticas descritas neste documento deverão orientar as etapas de planejamento, desenvolvimento, testes, implantação e manutenção da aplicação, buscando reduzir vulnerabilidades e prevenir acessos, alterações ou exposições não autorizadas.
+## 2. Princípios Fundamentais de Segurança da Informação
 
----
+- **Confidencialidade:** garantir que somente usuários autorizados tenham acesso às informações.
 
-# 2. Princípios Fundamentais de Segurança da Informação
+- **Integridade:** impedir alterações indevidas nos dados de usuários, produtos, movimentações e configurações.
 
-As práticas de segurança adotadas no projeto deverão considerar os seguintes princípios:
+- **Disponibilidade:** manter o sistema acessível durante a operação do refeitório e possuir procedimentos de recuperação.
 
-- **Confidencialidade:** garantir que somente usuários devidamente autorizados tenham acesso às informações e funcionalidades do sistema.
-- **Integridade:** garantir que produtos, movimentações, valores, documentos e demais informações não sejam alterados de maneira indevida.
-- **Disponibilidade:** assegurar que a aplicação e seus dados estejam disponíveis aos usuários autorizados sempre que necessário.
-- **Autenticidade:** garantir que os usuários e serviços envolvidos sejam corretamente identificados e autenticados.
-- **Auditabilidade:** registrar ações relevantes realizadas no sistema, possibilitando rastrear alterações e identificar os responsáveis pelas operações.
-- **Princípio do menor privilégio:** conceder a cada usuário apenas as permissões necessárias para realizar suas funções.
-- **Defesa em profundidade:** aplicar diferentes mecanismos de segurança em diferentes camadas da aplicação, evitando que uma única falha comprometa todo o sistema.
+- **Autenticidade:** validar corretamente a identidade dos usuários, serviços e imagens implantadas.
 
----
+- **Auditabilidade:** registrar ações importantes para permitir rastreamento e investigação.
 
-# 3. Referências de Segurança
+- **Menor privilégio:** conceder a cada usuário, serviço ou workflow somente as permissões necessárias.
 
-As práticas descritas neste guia serão orientadas principalmente pelos seguintes referenciais:
+- **Defesa em profundidade:** utilizar diferentes camadas de proteção, evitando depender de um único controle.
 
-- **Microsoft Security Development Lifecycle (SDL):** abordagem de desenvolvimento que incorpora segurança ao longo de todo o ciclo de vida do software.
-- **OWASP:** referência para identificação e prevenção das principais vulnerabilidades encontradas em aplicações web.
-- **OWASP Top 10:** conjunto das categorias de riscos mais relevantes em aplicações web.
-- **STRIDE:** metodologia utilizada na modelagem de ameaças do sistema.
-- **CVSS (Common Vulnerability Scoring System):** sistema utilizado para classificar a severidade das vulnerabilidades encontradas.
+- **Segurança por padrão:** impedir que a ausência de configuração resulte em uma aplicação insegura.
 
-Essas referências serão utilizadas de forma complementar durante o desenvolvimento do sistema.
+- **Minimização de dados:** coletar, armazenar e expor somente os dados necessários para a operação.
 
----
+## 3. Boas Práticas por Etapa de Desenvolvimento
 
-# 4. Boas Práticas por Etapa de Desenvolvimento
+As práticas descritas neste documento têm como referência o **Microsoft Security Development Lifecycle — SDL**, o **OWASP Secure Coding Practices**, o **OWASP Top 10** e os princípios de proteção de dados da LGPD.
 
-## 4.1 Planejamento e Requisitos
+### 3.1. Planejamento e Requisitos
 
-A segurança deverá ser considerada desde a definição dos requisitos do sistema.
+- Incluir requisitos de segurança e privacidade desde o planejamento de cada funcionalidade.
 
-Devem ser adotadas as seguintes práticas:
+- Identificar os dados pessoais e operacionais que serão coletados, armazenados e processados.
 
-- identificar os diferentes perfis de usuários do sistema;
-- definir previamente as permissões associadas a cada perfil;
-- utilizar **RBAC (Role-Based Access Control)** para controle de acesso baseado em papéis;
-- identificar quais informações possuem maior nível de sensibilidade;
-- definir requisitos de autenticação e autorização;
-- realizar modelagem de ameaças utilizando STRIDE;
-- considerar riscos relacionados ao OWASP Top 10;
-- identificar operações que precisam de rastreabilidade;
-- definir quais ações deverão ser registradas nos logs;
-- avaliar riscos associados ao armazenamento de documentos;
-- definir políticas para tratamento e retenção de dados;
-- aplicar o princípio do menor privilégio;
-- revisar periodicamente os requisitos de segurança.
+- Definir claramente os perfis e permissões do sistema por meio de RBAC.
 
-Entre os principais riscos que deverão ser considerados estão:
+- Classificar novos dados de acordo com sua sensibilidade.
 
-- acesso não autorizado;
-- acesso direto a páginas através da URL;
-- violação ou adulteração de tokens;
-- alteração indevida de parâmetros;
-- SQL Injection;
-- IDOR;
-- upload inseguro de arquivos;
-- exposição de dados;
-- escalonamento de privilégios;
-- indisponibilidade causada por excesso de requisições.
+- Identificar ameaças e possíveis abusos antes da implementação.
 
----
+- Considerar os riscos apresentados no documento de Modelagem de Ameaças.
 
-## 4.2 Arquitetura e Design
+- Definir critérios de aceite relacionados a autenticação, autorização, validação e auditoria.
 
-A arquitetura deverá favorecer a separação de responsabilidades entre os diferentes componentes da aplicação.
+- Avaliar os impactos de segurança de integrações externas.
 
-A estrutura prevista será composta principalmente por:
+- Definir requisitos de disponibilidade, backup, recuperação e retenção de dados.
 
-- Frontend Web;
-- Backend API;
-- Banco de Dados;
-- Armazenamento de documentos.
+- Criar histórias de segurança para riscos que não possam ser resolvidos imediatamente.
 
-Deverão ser aplicadas as seguintes boas práticas:
+- Não considerar uma funcionalidade concluída enquanto seus requisitos mínimos de segurança não forem atendidos.
 
-- separar frontend, backend e banco de dados;
-- nunca utilizar o frontend como única camada de segurança;
-- realizar validações de autorização obrigatoriamente no backend;
-- proteger endpoints privados;
-- implementar autenticação segura;
-- validar tokens em todas as rotas protegidas;
-- adotar comunicação utilizando HTTPS;
-- manter o banco de dados sem exposição pública sempre que possível;
-- restringir acesso ao banco somente aos serviços que realmente necessitem;
-- definir regras de autorização para acesso aos documentos;
-- evitar exposição direta de diretórios;
-- impedir acesso a recursos apenas pela alteração manual da URL;
-- utilizar identificadores adequados para recursos;
-- separar ambientes de desenvolvimento, testes e produção;
-- evitar armazenamento de secrets diretamente no código;
-- aplicar o princípio do menor privilégio entre serviços.
+### 3.2. Arquitetura e Design
 
-A aplicação deverá considerar as ameaças identificadas através da modelagem STRIDE antes da implementação das funcionalidades.
+- Manter responsabilidades separadas entre frontend, backend e banco de dados.
 
----
+- Realizar autenticação e autorização no backend.
 
-## 4.3 Desenvolvimento
+- Não utilizar o frontend como única barreira de segurança.
 
-Durante o desenvolvimento deverão ser utilizadas práticas que reduzam a introdução de vulnerabilidades no código.
+- Utilizar autenticação Google OAuth/OIDC para validação da identidade institucional.
 
-### 4.3.1 Validação de Entradas
+- Emitir o JWT da aplicação somente depois que o ID Token do Google for validado.
 
-Todos os dados recebidos pelo backend deverão ser considerados potencialmente inseguros.
+- Permitir login somente para usuários previamente cadastrados e ativos.
 
-Deverão ser validados:
+- Utilizar controle de acesso baseado nos perfis `ADMIN`, `NUTRICIONISTA` e `COZINHA`.
 
-- tipos dos dados;
-- tamanho;
-- formato;
-- limites mínimos e máximos;
-- campos obrigatórios;
-- valores permitidos.
+- Projetar endpoints seguindo o princípio do menor privilégio.
 
-Por exemplo, uma movimentação de estoque não deverá aceitar:
+- Manter o banco de dados em rede restrita e sem exposição pública.
 
-```json
-{
-  "quantidade": -5000
-}
-```
+- Utilizar HTTPS para proteger dados em trânsito.
 
-caso a regra de negócio não permita valores negativos.
+- Utilizar proxy reverso para terminar TLS e controlar o acesso aos serviços.
 
-Não se deve confiar apenas nas validações realizadas pelo frontend.
+- Prever rate limiting, timeout, paginação e limites de tamanho.
 
----
+- Projetar mudanças de banco utilizando migrations compatíveis com rollback.
 
-### 4.3.2 Proteção contra SQL Injection
+- Evitar dependência direta entre rollback da aplicação e reversão destrutiva do banco.
 
-As consultas ao banco de dados deverão utilizar:
+- Documentar novas integrações, fluxos de dados e fronteiras de confiança.
 
-- queries parametrizadas;
-- prepared statements;
-- ORMs confiáveis.
+### 3.3. Desenvolvimento
 
-Deve-se evitar a montagem manual de consultas utilizando valores enviados diretamente pelo usuário.
+#### Frontend
 
-Exemplo inseguro:
+- Utilizar os mecanismos seguros oferecidos pelo React e pelo Next.js.
 
-```text
-SELECT * FROM usuarios WHERE email = ' + emailUsuario + '
-```
+- Não renderizar conteúdo não confiável com `dangerouslySetInnerHTML`.
 
-A aplicação deverá utilizar mecanismos que separem os comandos SQL dos valores fornecidos pelo usuário.
+- Não implementar regras críticas exclusivamente na interface.
 
----
+- Não armazenar segredos em variáveis iniciadas por `NEXT_PUBLIC_`, pois elas são incluídas no bundle público.
 
-### 4.3.3 Prevenção contra XSS
+- Evitar URLs hardcoded e utilizar configuração específica para cada ambiente.
 
-Dados enviados pelos usuários não deverão ser renderizados diretamente na aplicação sem tratamento.
+- Não registrar JWT, ID Token ou dados sensíveis no console.
 
-Deverão ser adotadas:
+- Validar entradas para melhorar a experiência do usuário, mantendo a validação definitiva no backend.
 
-- validação das entradas;
-- escape de saída;
-- sanitização de conteúdo quando necessário;
-- uso adequado dos mecanismos de segurança disponibilizados pelo framework.
+- Tratar respostas `401 Unauthorized` e `403 Forbidden` de maneira distinta.
 
----
+- Aplicar Content Security Policy e headers de segurança.
 
-### 4.3.4 Autenticação
+- Não armazenar tokens de autenticação no `localStorage`.
 
-O sistema deverá possuir mecanismos seguros de autenticação.
+- Preferir cookies `HttpOnly`, `Secure` e `SameSite` para a sessão.
 
-Entre as práticas recomendadas estão:
+- Remover PINs, perfis simulados e qualquer mecanismo de elevação de privilégio implementado no navegador.
 
-- armazenamento de senhas utilizando algoritmos adequados de hash;
-- utilização de salt;
-- nunca armazenar senha em texto puro;
-- limitar tentativas consecutivas de login;
-- utilizar sessões ou tokens com tempo de expiração;
-- invalidar sessões quando necessário;
-- não registrar senhas em logs;
-- não transmitir senha através da URL.
+#### Backend
 
-Quando utilizados tokens JWT, deverão ser verificadas informações como:
+- Utilizar DTOs específicos para entrada e saída.
 
-- assinatura;
-- expiração;
-- emissor;
-- usuário;
-- permissões associadas.
+- Aplicar Bean Validation em todos os dados recebidos.
 
-Tokens inválidos, expirados ou adulterados deverão ser rejeitados.
+- Definir limites de tamanho para textos, listas e arquivos.
 
----
+- Utilizar listas de valores permitidos para enums, tipos e formatos.
 
-### 4.3.5 Autorização e Controle de Acesso
+- Nunca confiar em IDs, perfis ou dados de usuário enviados pelo cliente quando puderem ser obtidos da autenticação.
 
-Toda funcionalidade restrita deverá possuir controle de acesso no backend.
+- Aplicar `@PreAuthorize` ou controle equivalente nos endpoints protegidos.
 
-Por exemplo, ocultar um botão administrativo no frontend não é suficiente para impedir que um usuário tente acessar:
+- Utilizar JPA ou consultas parametrizadas para evitar injeção SQL.
 
-```text
-/admin
-```
+- Nunca concatenar entrada do usuário em SQL, shell, URLs ou caminhos de arquivo.
 
-ou:
+- Utilizar transações para operações que alterem estoque ou múltiplas entidades.
 
-```text
-/api/admin/usuarios
-```
+- Validar saldo e regras de consistência dentro da transação.
 
-O servidor deverá verificar as permissões do usuário antes de realizar qualquer ação.
+- Considerar concorrência ao realizar entrada e saída de produtos.
 
-Devem ser prevenidos cenários como:
+- Impedir exposição de stack traces, SQL, caminhos internos e configurações nas respostas.
 
-- acesso direto através de URL;
-- Forced Browsing;
-- alteração de ID na URL;
-- IDOR;
-- acesso de usuário comum a funcionalidades administrativas;
-- alteração indevida do próprio perfil;
-- alteração do perfil de outros usuários sem autorização.
+- Retornar mensagens genéricas para erros internos.
 
-Quando o usuário possuir autenticação, mas não possuir permissão para determinada ação, a API deverá retornar uma resposta adequada, como:
+- Não incluir segredos, tokens ou credenciais no código-fonte.
 
-```text
-403 Forbidden
-```
+#### Autenticação e autorização
 
----
+- Validar assinatura, audiência, emissor e expiração do ID Token do Google.
 
-### 4.3.6 Proteção de Tokens
+- Utilizar segredo JWT aleatório, forte e exclusivo por ambiente.
 
-Os tokens utilizados para autenticação deverão:
+- Impedir que a aplicação de produção seja iniciada sem `JWT_SECRET`.
 
-- possuir expiração;
-- ser assinados;
-- ser validados pelo backend;
-- não ser enviados através de parâmetros de URL;
-- não aparecer em logs;
-- não ser armazenados de forma insegura;
-- ser invalidados quando aplicável.
+- Nunca utilizar o segredo de exemplo em ambientes compartilhados.
 
-Tentativas de utilização de token adulterado deverão resultar em erro de autenticação.
+- Definir expiração curta e compatível com a operação.
 
----
+- Consultar o usuário no banco e verificar se ele continua ativo.
 
-### 4.3.7 Upload de Arquivos
+- Aplicar autorização no backend mesmo quando a interface ocultar a funcionalidade.
 
-Como o sistema permitirá armazenamento de notas e documentos, o upload deverá possuir controles específicos.
+- Criar testes positivos e negativos para cada perfil.
 
-Deverão ser aplicadas as seguintes práticas:
+- Não utilizar o perfil declarado no JWT como única fonte de autorização quando o perfil atual estiver disponível no banco.
 
-- limitar tamanho máximo dos arquivos;
-- limitar extensões aceitas;
-- validar o tipo real do arquivo;
-- gerar nomes internos seguros para os arquivos;
-- impedir execução dos arquivos enviados;
-- impedir acesso direto a diretórios de armazenamento;
-- verificar autorização antes do download;
-- evitar utilizar o nome enviado pelo usuário diretamente como caminho;
-- impedir Path Traversal.
+#### Banco de dados
 
-Exemplos de entradas que devem ser tratadas:
+- Controlar o schema exclusivamente por migrations Flyway.
 
-```text
-../../../arquivo
-```
+- Nunca modificar uma migration que já tenha sido aplicada.
 
-ou:
+- Criar uma nova migration para cada alteração de schema.
 
-```text
-../documentos/segredo.pdf
-```
+- Manter o Hibernate configurado com `ddl-auto=validate`.
 
-O sistema não deverá permitir que usuários utilizem caminhos manipulados para acessar arquivos internos.
+- Não utilizar `create`, `update` ou `create-drop` em produção.
 
----
+- Criar constraints no banco para regras essenciais.
 
-### 4.3.8 Tratamento de Erros
+- Avaliar índices para consultas frequentes.
 
-Mensagens de erro apresentadas ao usuário não deverão expor informações internas como:
+- Utilizar usuário de banco com as permissões mínimas necessárias.
 
-- queries SQL;
-- stack traces;
-- tokens;
-- senhas;
-- chaves;
-- caminhos internos do servidor;
-- configurações de infraestrutura.
+- Manter a porta do PostgreSQL inacessível pela internet.
 
-Exemplo inadequado:
+- Gerar backup antes de migrations destrutivas.
 
-```text
-Erro PostgreSQL:
-password authentication failed for user postgres
-at /app/database/config.ts:40
-```
+- Utilizar o padrão expand/contract para alterações que precisem permitir rollback.
 
-Para o usuário poderá ser apresentada uma mensagem genérica:
+#### Upload de arquivos
 
-```text
-Não foi possível concluir a operação.
-```
+- Aceitar somente tipos de arquivos necessários para a funcionalidade.
 
-Os detalhes técnicos poderão ser armazenados de forma segura nos logs.
+- Manter o limite de 5 MB para as fotos.
 
----
+- Validar a assinatura binária do arquivo, e não somente o `Content-Type`.
 
-### 4.3.9 Gestão de Secrets
+- Tentar decodificar o conteúdo como imagem válida.
 
-Informações sensíveis não deverão ser armazenadas diretamente no código-fonte.
+- Aceitar somente formatos explicitamente permitidos, como JPEG e PNG.
 
-Isso inclui:
+- Remover metadados desnecessários das imagens quando possível.
 
-- senha do banco;
-- JWT_SECRET;
-- tokens;
-- chaves de APIs;
-- credenciais;
-- chaves privadas.
+- Nunca executar ou interpretar o conteúdo enviado.
 
-Essas informações deverão ser armazenadas através de:
+- Utilizar nomes internos aleatórios quando arquivos forem armazenados fora do banco.
 
-- variáveis de ambiente;
-- secrets do ambiente de CI/CD;
-- soluções específicas de gerenciamento de secrets, quando disponíveis.
+- Retornar o header `X-Content-Type-Options: nosniff`.
 
-Arquivos como:
+- Aplicar quota e rate limiting para evitar abuso do armazenamento.
 
-```text
-.env
-```
+#### Logs e tratamento de erros
 
-não deverão ser enviados ao repositório.
-
-O `.gitignore` deverá conter:
-
-```text
-.env
-.env.local
-.env.production
-```
-
----
-
-### 4.3.10 CORS
-
-O backend deverá possuir uma política de CORS restritiva.
-
-Deve-se evitar configurações amplas como:
-
-```text
-Access-Control-Allow-Origin: *
-```
-
-quando a aplicação não necessitar permitir acesso de qualquer origem.
-
-Devem ser configurados apenas os domínios autorizados.
-
----
-
-# 5. Segurança das Dependências
-
-As bibliotecas utilizadas pela aplicação deverão ser constantemente verificadas.
-
-Não deverão ser utilizadas dependências:
-
-- sem manutenção;
-- com vulnerabilidades conhecidas sem mitigação;
-- provenientes de fontes não confiáveis;
-- desnecessárias para o funcionamento da aplicação.
-
-O projeto utilizará o **Dependabot** para monitorar as dependências do repositório.
-
-Deverá existir o arquivo:
-
-```text
-.github/dependabot.yml
-```
-
-O Dependabot será utilizado para:
-
-- identificar dependências desatualizadas;
-- informar vulnerabilidades conhecidas;
-- sugerir atualizações;
-- abrir Pull Requests de atualização quando configurado.
-
-As atualizações deverão ser revisadas e testadas antes de serem incorporadas à aplicação.
-
----
-
-# 6. Análise Estática de Segurança
-
-O projeto poderá utilizar o **Horusec** para auxiliar na identificação automática de possíveis vulnerabilidades durante o desenvolvimento.
-
-A análise poderá verificar problemas como:
-
-- credenciais expostas;
-- secrets presentes no código;
-- padrões de código inseguros;
-- configurações inseguras;
-- possíveis vulnerabilidades em diferentes linguagens e tecnologias.
-
-O Horusec poderá ser executado:
-
-- localmente durante o desenvolvimento;
-- antes da criação de Pull Requests;
-- através do pipeline CI/CD.
-
-A descoberta de uma vulnerabilidade deverá gerar uma análise antes da integração do código à branch principal.
-
----
-
-# 7. Testes e Validação
-
-A aplicação deverá possuir testes funcionais e de segurança antes de sua disponibilização.
-
-## 7.1 Testes de Controle de Acesso
-
-Deverão ser realizados testes verificando:
-
-- acesso sem autenticação;
-- acesso com token expirado;
-- acesso com token adulterado;
-- acesso com perfil incorreto;
-- acesso direto pela URL;
-- alteração de identificadores;
-- tentativa de acessar registros pertencentes a outro contexto;
-- tentativa de executar funcionalidades administrativas.
-
----
-
-## 7.2 Testes de Validação de Dados
-
-Deverão ser testadas entradas:
-
-- vazias;
-- excessivamente grandes;
-- negativas;
-- fora do formato esperado;
-- contendo caracteres especiais;
-- contendo comandos potencialmente maliciosos.
-
-Exemplo:
-
-```json
-{
-  "produto": "' OR 1=1 --"
-}
-```
-
-O sistema deverá tratar essas entradas sem permitir execução de comandos ou alteração indevida do banco.
-
----
-
-## 7.3 Testes de Upload
-
-Deverão ser realizados testes com:
-
-- arquivo acima do tamanho permitido;
-- extensão não permitida;
-- arquivo com nome malicioso;
-- tentativa de Path Traversal;
-- tentativa de acesso a documento de outro usuário;
-- arquivo vazio;
-- arquivos com tipo diferente de sua extensão.
-
----
-
-## 7.4 Testes de Carga
-
-O **k6** poderá ser utilizado para realizar testes de carga e avaliar o comportamento da aplicação com múltiplos usuários simultâneos.
-
-Os testes poderão envolver operações como:
-
-```text
-Login
-   ↓
-Consultar produtos
-   ↓
-Consultar estoque
-   ↓
-Registrar movimentação
-   ↓
-Consultar relatório
-```
-
-Deverão ser monitorados:
-
-- tempo médio de resposta;
-- percentis de latência;
-- taxa de erro;
-- número de requisições;
-- usuários simultâneos;
-- comportamento do banco de dados;
-- estabilidade da API.
-
-O k6 não será utilizado como mecanismo de proteção contra ataques DDoS, mas como ferramenta para verificar o comportamento da aplicação sob carga.
-
----
-
-# 8. Classificação das Vulnerabilidades
-
-As vulnerabilidades identificadas durante os testes poderão ser classificadas utilizando o **CVSS**.
-
-A classificação permitirá priorizar as correções.
-
-| Pontuação | Classificação |
-|---|---|
-| 0.0 | Nenhuma |
-| 0.1 – 3.9 | Baixa |
-| 4.0 – 6.9 | Média |
-| 7.0 – 8.9 | Alta |
-| 9.0 – 10.0 | Crítica |
-
-Vulnerabilidades classificadas como críticas ou altas deverão possuir prioridade de correção antes da disponibilização de novas versões.
-
-O CVSS deverá ser aplicado após a confirmação da vulnerabilidade e não diretamente sobre ameaças hipotéticas identificadas durante a modelagem STRIDE.
-
----
-
-# 9. Containerização
-
-A aplicação deverá ser containerizada utilizando **Docker**, permitindo padronizar seu ambiente de execução.
-
-A arquitetura poderá ser dividida inicialmente nos seguintes containers:
-
-```text
-Frontend
-    |
-    v
-Backend API
-    |
-    v
-PostgreSQL
-```
-
-O ambiente poderá utilizar **Docker Compose** para gerenciar os serviços.
-
-As seguintes práticas deverão ser adotadas:
-
-- utilizar imagens oficiais ou confiáveis;
-- evitar imagens desnecessariamente grandes;
-- preferir imagens minimalistas;
-- não executar aplicações como root quando não for necessário;
-- não armazenar secrets dentro da imagem;
-- não enviar `.env` para a imagem;
-- utilizar `.dockerignore`;
-- manter imagens atualizadas;
-- definir portas explicitamente;
-- utilizar volumes para dados persistentes;
-- limitar exposição de serviços;
-- não expor o PostgreSQL publicamente em produção;
-- utilizar redes internas entre containers;
-- verificar vulnerabilidades nas imagens utilizadas.
-
----
-
-# 10. Banco de Dados
-
-O banco de dados deverá seguir práticas específicas de segurança.
-
-Devem ser aplicadas:
-
-- credenciais próprias para a aplicação;
-- senha forte;
-- restrição de acesso por rede;
-- princípio do menor privilégio;
-- backups periódicos;
-- queries parametrizadas;
-- validação de entradas;
-- registro de operações importantes;
-- proteção contra acesso externo desnecessário;
-- criptografia de conexão quando aplicável.
-
-O usuário utilizado pela aplicação não deverá possuir permissões administrativas além das necessárias.
-
----
-
-# 11. Logs e Auditoria
-
-O sistema deverá registrar ações relevantes para possibilitar rastreabilidade.
+Os logs devem registrar informações suficientes para auditoria sem expor dados sensíveis.
 
 Podem ser registrados:
 
-- identificação do usuário;
+- identificador do usuário;
 - ação realizada;
 - data e horário;
-- recurso alterado;
-- identificador da requisição;
-- resultado da operação.
+- endpoint;
+- resultado da operação;
+- identificador de correlação da requisição;
+- versão implantada;
+- falhas de autenticação e autorização.
 
-Por exemplo:
+Não devem ser registrados:
 
-```text
-2026-09-15 09:20
-Usuário: 17
-Ação: SAIDA_ESTOQUE
-Produto: 32
-Quantidade: 5
-```
-
-Não deverão ser armazenados nos logs:
-
-- senhas;
-- tokens JWT completos;
-- chaves privadas;
+- JWT;
+- ID Token;
+- segredo;
+- chave privada;
+- senha;
+- header `Authorization`;
+- conteúdo completo de arquivos;
 - credenciais de banco;
-- informações sigilosas desnecessárias.
+- dados pessoais desnecessários.
 
-Entre as operações que deverão possuir maior rastreabilidade estão:
+As mensagens retornadas ao usuário não devem conter:
 
-- cadastro e alteração de produtos;
-- entradas no estoque;
-- saídas do estoque;
-- exclusões;
-- alterações de valores;
-- upload de documentos;
-- validação de notas;
-- alterações de usuários ou permissões.
+- stack trace;
+- comandos SQL;
+- caminhos internos;
+- versões detalhadas de componentes;
+- nomes de secrets;
+- detalhes que facilitem enumeração de contas.
 
----
+### 3.4. Testes e Validação
 
-# 12. Backup e Recuperação
+- Criar testes unitários para as regras de negócio.
 
-O sistema deverá possuir estratégia de backup principalmente para:
+- Criar testes de integração utilizando PostgreSQL real por meio do Testcontainers.
 
-- banco de dados;
-- documentos armazenados;
-- configurações relevantes.
+- Testar migrations Flyway durante a inicialização da aplicação.
 
-O processo deverá considerar:
+- Testar chamadas sem token, com token inválido e com token expirado.
 
-- periodicidade de backup;
-- retenção dos arquivos;
-- armazenamento seguro;
-- proteção contra acesso não autorizado;
-- teste de restauração.
+- Testar cada endpoint com todos os perfis relevantes.
 
-Um backup que nunca foi testado não deve ser considerado garantia de recuperação.
+- Verificar respostas `401` para usuários não autenticados.
 
-Deverão ser realizados testes periódicos para verificar se as informações podem ser restauradas corretamente.
+- Verificar respostas `403` para usuários autenticados sem permissão.
 
----
+- Testar usuários inativos e não cadastrados.
 
-# 13. CI/CD
+- Testar valores ausentes, inválidos, negativos e excessivamente grandes.
 
-O processo de integração e entrega contínua deverá incluir verificações automáticas sempre que possível.
+- Testar upload vazio, acima do limite e com formato não permitido.
 
-Um fluxo recomendado é:
+- Testar operações concorrentes de estoque.
 
-```text
-Commit
-   ↓
-Pull Request
-   ↓
-Lint
-   ↓
-Testes
-   ↓
-Horusec
-   ↓
-Verificação de Dependências
-   ↓
-Build da Imagem Docker
-   ↓
-Aprovação
-   ↓
-Merge
-   ↓
-Deploy
+- Validar que mensagens de erro não exponham informações internas.
+
+- Executar análise estática de código.
+
+- Executar análise de dependências.
+
+- Executar scans de segredos e configurações inseguras.
+
+- Executar scans das imagens de container.
+
+- Realizar testes dinâmicos e testes de penetração antes de releases relevantes.
+
+- Realizar testes de carga para endpoints e operações críticas.
+
+Comandos mínimos antes de abrir uma Pull Request:
+
+```bash
+mvn -f backend/pom.xml clean verify
 ```
 
-Commits com falhas críticas de segurança deverão impedir a continuidade do pipeline até que o problema seja analisado e tratado.
+```bash
+cd frontend
+npm ci
+npm audit --audit-level=critical
+npm run build
+```
 
----
+Build das imagens:
 
-# 14. Boas Práticas Específicas para o Sistema de Estoque
+```bash
+docker build -t gestao-refeitorio-backend:test backend
+docker build -t gestao-refeitorio-frontend:test frontend
+```
 
-## 14.1 Gestão de Usuários
+### 3.5. Implantação e Monitoramento
 
-O sistema deverá possuir perfis de acesso adequados às responsabilidades dos usuários.
+- Manter ambientes separados para desenvolvimento e produção.
 
-Exemplos:
+- Não compartilhar credenciais entre ambientes.
 
-- Administrador;
-- Nutricionista;
-- Responsável pelo estoque;
-- Usuário de consulta.
+- Utilizar GitHub Secrets e GitHub Environment Secrets.
 
-As permissões deverão ser definidas conforme o papel de cada usuário.
+- Proteger as branches `develop` e `main`.
 
-Um usuário não deverá obter acesso administrativo apenas alterando informações no frontend ou na requisição.
+- Exigir Pull Request e revisão antes do merge.
 
----
+- Não realizar deploy quando o CI estiver reprovado.
 
-## 14.2 Controle de Estoque
+- Verificar imagens com Trivy antes da publicação.
 
-As movimentações de entrada e saída deverão possuir validações específicas.
+- Utilizar tags imutáveis, como versão ou SHA do commit.
 
-Deverão ser verificadas:
+- Não depender de `latest` para identificar a versão implantada.
 
-- existência do produto;
-- quantidade válida;
-- usuário responsável;
-- tipo da movimentação;
-- data da movimentação;
-- saldo disponível.
+- Executar containers com usuários não privilegiados.
 
-O sistema deverá impedir, quando aplicável:
+- Utilizar chaves SSH exclusivas para o deploy.
 
-- saída superior ao estoque disponível;
-- quantidade negativa;
-- alteração não autorizada de movimentações;
-- exclusão sem rastreabilidade.
+- Cadastrar previamente o `known_hosts` do servidor.
 
----
+- Aplicar o princípio do menor privilégio aos workflows.
 
-## 14.3 Produção Interna
+- Utilizar approval no GitHub Environment de produção.
 
-Os produtos provenientes da produção interna do campus deverão possuir informações rastreáveis, como:
+- Executar health checks depois do deploy.
 
-- produto;
-- quantidade;
-- setor de origem;
-- data;
-- responsável;
-- documento associado quando aplicável.
+- Manter rollback automático para a última versão saudável.
 
-Alterações nesses registros deverão respeitar as permissões dos usuários.
+- Monitorar logs, CPU, memória, disco, conexões do banco e reinicializações de containers.
 
----
+- Configurar alertas para erros recorrentes, indisponibilidade e falhas de autenticação.
 
-## 14.4 Notas e Documentos
+- Criar backups criptografados e armazenar cópias fora do servidor.
 
-As notas recebidas deverão possuir acesso restrito aos usuários autorizados.
+- Testar a restauração dos backups periodicamente.
 
-O sistema deverá:
+- Atualizar dependências, Actions e imagens de container regularmente.
 
-- validar os documentos enviados;
-- controlar os usuários que podem consultar os documentos;
-- registrar alterações relevantes;
-- impedir acesso através de manipulação da URL;
-- impedir acesso direto ao diretório de armazenamento;
-- registrar quando uma nota for validada pelo nutricionista.
+## 4. Boas Práticas Específicas para o Gestão de Refeitório
 
-A validação de uma nota deverá armazenar informações como:
+### 4.1. Gestão de Usuários
 
-- usuário responsável;
-- data;
-- horário;
-- status.
+- Permitir login somente por meio do Google OAuth/OIDC configurado para a aplicação.
 
----
+- Exigir cadastro prévio do e-mail do usuário.
 
-## 14.5 Relatórios
+- Validar se o usuário está ativo antes de emitir ou aceitar sua sessão.
 
-Os relatórios deverão respeitar as permissões dos usuários.
+- Restringir o gerenciamento de usuários ao perfil `ADMIN`.
 
-O sistema deverá evitar:
+- Impedir que o administrador desative a própria conta quando isso puder deixar o sistema sem administração.
 
-- exposição de informações não autorizadas;
-- consultas excessivamente pesadas;
-- geração ilimitada de relatórios;
-- exposição de dados internos além do necessário.
+- Registrar cadastros, edições, alterações de perfil e desativações.
 
-Caso existam relatórios exportáveis, os arquivos deverão respeitar as mesmas regras de autorização utilizadas pela aplicação.
+- Revisar periodicamente usuários ativos e permissões.
 
----
+- Desativar imediatamente contas que não devam mais acessar o sistema.
 
-# 15. Implantação e Monitoramento
+- Não permitir que o frontend altere o perfil efetivo do usuário.
 
-Durante a implantação deverão ser seguidas as seguintes práticas:
+### 4.2. Produtos e Estoque
 
-- utilizar ambientes separados para desenvolvimento e produção;
-- utilizar HTTPS;
-- utilizar containers Docker;
-- restringir portas desnecessárias;
-- manter banco de dados protegido;
-- utilizar variáveis de ambiente;
-- proteger secrets;
-- manter dependências atualizadas;
-- manter imagens Docker atualizadas;
-- habilitar logs;
-- monitorar erros da aplicação;
-- monitorar tentativas de acesso não autorizado;
-- realizar backups;
-- realizar testes de restauração;
-- revisar periodicamente os acessos.
+- Restringir o cadastro e a alteração de produtos aos perfis autorizados.
 
----
+- Validar quantidade, unidade de medida, origem, local e tipo de movimentação.
 
-# 16. Recomendações Finais
+- Impedir valores nulos, negativos ou incompatíveis com a operação.
 
-Recomenda-se que a segurança seja tratada como uma responsabilidade contínua durante todo o desenvolvimento e manutenção da aplicação.
+- Executar movimentações dentro de transações.
 
-A equipe deverá:
+- Impedir saldo negativo quando essa for a regra de negócio aplicável.
 
-- revisar periodicamente a modelagem de ameaças;
-- atualizar dependências regularmente;
-- acompanhar alertas do Dependabot;
-- executar análises com Horusec;
-- realizar testes de autorização;
-- monitorar logs;
-- manter backups;
-- revisar permissões dos usuários;
-- corrigir vulnerabilidades de acordo com a severidade;
-- revisar este guia sempre que houver alterações significativas na arquitetura.
+- Registrar o responsável por cada entrada ou saída.
 
-A adição de uma nova funcionalidade deverá considerar também seus impactos de segurança antes de sua disponibilização.
+- Manter histórico de movimentações em ordem cronológica.
 
----
+- Não apagar registros históricos para corrigir erros; preferir movimentação de ajuste devidamente auditada.
 
-# 17. Conclusão
+- Utilizar constraints no banco para preservar a consistência entre entrada, saída, origem, valor e tipo de saída.
 
-O desenvolvimento seguro do **Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim** é essencial para garantir que as informações institucionais, movimentações de estoque, documentos e dados dos usuários sejam tratados de maneira adequada.
+### 4.3. Fotos e Arquivos
 
-A aplicação das boas práticas descritas neste guia permite incorporar segurança desde as etapas iniciais do projeto, reduzindo a possibilidade de vulnerabilidades relacionadas a autenticação, autorização, exposição de informações, manipulação de dados e indisponibilidade do sistema.
+- Permitir anexos somente em movimentações existentes.
 
-A utilização conjunta da **modelagem de ameaças STRIDE**, da classificação de vulnerabilidades através do **CVSS**, da análise de código com **Horusec**, do monitoramento de dependências com **Dependabot**, dos testes de carga com **k6** e da containerização através do **Docker** estabelece uma base para o desenvolvimento de uma aplicação mais segura, confiável e sustentável.
+- Restringir o envio aos perfis autorizados.
 
-O guia deverá ser revisado ao longo do projeto conforme novas funcionalidades, tecnologias e riscos forem identificados.
+- Validar tipo, assinatura e tamanho do arquivo.
+
+- Não confiar no nome ou `Content-Type` informado pelo navegador.
+
+- Controlar o volume armazenado.
+
+- Proteger backups que contenham fotos.
+
+- Definir política de retenção e exclusão.
+
+- Avaliar migração para storage de objetos privado caso o volume de arquivos cresça.
+
+### 4.4. Integração com Google
+
+- Armazenar as credenciais OAuth somente em secrets ou variáveis protegidas.
+
+- Configurar corretamente as origens e URLs de redirecionamento autorizadas.
+
+- Não expor `GOOGLE_CLIENT_SECRET` no frontend.
+
+- Validar o Client ID utilizado como audiência.
+
+- Aplicar menor privilégio aos escopos solicitados.
+
+- Não registrar o ID Token nos logs.
+
+- Tratar indisponibilidade do Google sem expor detalhes internos.
+
+### 4.5. CI/CD e Cadeia de Fornecimento
+
+- Executar testes e scans em Pull Requests para `develop` e `main`.
+
+- Manter o lockfile do frontend versionado.
+
+- Utilizar instalação reproduzível com `npm ci`.
+
+- Executar `mvn clean verify` no backend.
+
+- Utilizar CodeQL para análise estática.
+
+- Utilizar Dependency Review em Pull Requests.
+
+- Utilizar Trivy para dependências, segredos, configurações e containers.
+
+- Impedir publicação de imagens com vulnerabilidades críticas corrigíveis.
+
+- Publicar somente a revisão que foi testada.
+
+- Restringir a permissão `packages: write` aos workflows que realmente publicam imagens.
+
+- Revisar alterações em `.github/workflows`, Dockerfiles e scripts de deploy com atenção especial.
+
+- Fixar GitHub Actions por SHA como evolução da segurança da cadeia de fornecimento.
+
+- Gerar SBOM e assinar imagens antes da implantação.
+
+### 4.6. Auditoria e Conformidade
+
+- Registrar ações administrativas e movimentações relevantes.
+
+- Preservar autoria, data e resultado de cada operação.
+
+- Definir período de retenção para logs e dados.
+
+- Restringir acesso a logs e backups.
+
+- Aplicar minimização de dados pessoais.
+
+- Atender solicitações legítimas de correção ou tratamento de dados sem destruir registros necessários para auditoria.
+
+- Manter documentação de incidentes e aceitações de risco.
+
+- Revisar a conformidade com a LGPD e as políticas internas do IFPE.
+
+## 5. Checklist de Pull Request
+
+### Código
+
+- [ ] A alteração não contém segredos ou dados reais.
+- [ ] Todas as entradas possuem validação.
+- [ ] As mensagens de erro não expõem detalhes internos.
+- [ ] Os logs não contêm tokens ou dados sensíveis.
+- [ ] As consultas são parametrizadas.
+- [ ] Operações críticas são transacionais.
+- [ ] Novos endpoints possuem autorização explícita.
+- [ ] O frontend não é a única barreira de segurança.
+- [ ] Novas variáveis foram adicionadas ao `.env.example`.
+
+### Autenticação e autorização
+
+- [ ] O endpoint sem token retorna `401`.
+- [ ] O perfil sem permissão recebe `403`.
+- [ ] Os perfis autorizados foram testados.
+- [ ] O usuário inativo não consegue acessar.
+- [ ] Nenhuma permissão depende apenas do DOM ou estado do frontend.
+
+### Banco de dados
+
+- [ ] Foi criada uma nova migration.
+- [ ] Nenhuma migration aplicada foi alterada.
+- [ ] Constraints e índices foram avaliados.
+- [ ] O impacto em dados existentes foi analisado.
+- [ ] A compatibilidade com rollback foi considerada.
+
+### Testes e operação
+
+- [ ] Os testes do backend passaram.
+- [ ] A auditoria e o build do frontend passaram.
+- [ ] As imagens foram construídas.
+- [ ] Os scans de segurança passaram.
+- [ ] A documentação foi atualizada.
+- [ ] O plano de rollback foi definido quando necessário.
+
+## 6. Recomendações Finais
+
+- Promover capacitação contínua em segurança para a equipe.
+
+- Revisar acessos, usuários e credenciais periodicamente.
+
+- Manter um plano de resposta a incidentes.
+
+- Realizar simulações de recuperação e restauração.
+
+- Atualizar a modelagem de ameaças após mudanças relevantes.
+
+- Revisar as práticas deste documento pelo menos a cada semestre.
+
+- Corrigir prioritariamente as seguintes dívidas técnicas:
+
+  - remover o PIN mestre do frontend;
+  - retirar o JWT do `localStorage`;
+  - eliminar o segredo JWT padrão;
+  - parametrizar CORS e URLs por ambiente;
+  - adicionar HTTPS e proxy reverso;
+  - implementar rate limiting;
+  - reforçar a validação dos uploads;
+  - automatizar backups;
+  - criar trilha de auditoria persistente;
+  - assinar imagens e gerar SBOM.
+
+- Registrar qualquer exceção de segurança com justificativa, responsável e prazo.
+
+- Não desativar controles de segurança apenas para liberar uma entrega.
+
+## 7. Conclusão
+
+O desenvolvimento seguro do sistema **Gestão de Refeitório** é essencial para preservar os dados pessoais, a integridade do estoque, a rastreabilidade das movimentações e a continuidade das atividades do refeitório.
+
+A aplicação das práticas apresentadas neste guia contribui para que segurança seja tratada durante todo o ciclo de desenvolvimento, desde o planejamento até a operação em produção.
+
+A combinação de autenticação institucional, autorização no backend, validação de dados, testes automatizados, análise de dependências, scans de segurança, containers não privilegiados e deploy controlado permite construir uma solução mais confiável e resistente a falhas e ataques.
+
+Este documento deve permanecer atualizado e ser utilizado como referência obrigatória durante o desenvolvimento, a revisão de código e a implantação de novas versões.

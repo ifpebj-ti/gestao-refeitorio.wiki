@@ -1,8 +1,8 @@
-# 1. Introdução
+## 1. Introdução
 
-A modelagem de ameaças é uma etapa fundamental no desenvolvimento seguro de sistemas, pois permite identificar, analisar e mitigar possíveis riscos de segurança ainda nas fases iniciais do projeto.
+A modelagem de ameaças é uma etapa fundamental no desenvolvimento seguro de sistemas, pois permite identificar, analisar e mitigar vulnerabilidades desde as fases iniciais do projeto.
 
-Neste documento, será utilizada a metodologia **STRIDE**, que classifica as ameaças em seis categorias:
+Neste documento foi aplicada a metodologia STRIDE, desenvolvida pela Microsoft, que classifica ameaças em seis categorias:
 
 - **S — Spoofing:** falsificação de identidade;
 - **T — Tampering:** manipulação de dados;
@@ -11,398 +11,211 @@ Neste documento, será utilizada a metodologia **STRIDE**, que classifica as ame
 - **D — Denial of Service:** negação de serviço;
 - **E — Elevation of Privilege:** elevação de privilégio.
 
-A modelagem será aplicada ao **Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim**, considerando seus principais componentes, fluxos de dados, usuários, banco de dados, documentos armazenados e mecanismos de autenticação.
+A análise considera os componentes, fluxos de dados e mecanismos de segurança do sistema **Gestão de Refeitório**, incluindo o frontend web, a API backend, a autenticação com Google, o banco PostgreSQL e a infraestrutura de entrega da aplicação.
 
-A ferramenta **OWASP Threat Dragon** poderá ser utilizada para representar visualmente a arquitetura do sistema e associar as ameaças aos seus respectivos componentes.
+## 2. Diagrama de Modelagem de Ameaças
 
----
+A seguir, apresenta-se o diagrama com os principais componentes e fluxos de dados do sistema.
 
-# 2. Diagrama de Modelagem de Ameaças
+```mermaid
+flowchart LR
+    U[Usuários<br/>Admin, Nutricionista e Cozinha]
+    G[Google OAuth/OIDC]
+    F[Frontend Web<br/>Next.js]
+    B[Backend API<br/>Spring Boot]
+    D[(Banco de Dados<br/>PostgreSQL)]
+    GH[GitHub Actions]
+    R[GitHub Container Registry]
+    S[Servidor de Aplicação<br/>Docker Compose]
 
-A seguir, apresenta-se o diagrama de modelagem de ameaças:
-<img alt="diagrama-v1" src="https://github.com/user-attachments/assets/550f9475-a839-4c72-8ef1-51f6253832e4" />
+    U -->|Acessa pelo navegador| F
+    F -->|Solicita autenticação| G
+    G -->|Retorna ID Token| F
+    F -->|ID Token / JWT Bearer| B
+    B -->|Valida ID Token| G
+    B -->|Leitura e escrita| D
 
----
+    GH -->|Publica imagens verificadas| R
+    R -->|Download das imagens| S
+    GH -->|Deploy via SSH| S
 
-# 3. Identificação dos Componentes do Sistema
-
-A modelagem de ameaças do sistema inicia-se com a identificação dos principais componentes que compõem sua arquitetura.
-
-Os elementos foram organizados de forma a representar os papéis e as interações mais relevantes para o funcionamento e a segurança da aplicação.
-
-### Usuário
-
-Representa os diferentes perfis que poderão acessar o sistema, como:
-
-- administrador;
-- nutricionista;
-- responsável pelo estoque;
-- usuário de consulta.
-
-Os usuários poderão realizar operações de acordo com suas respectivas permissões.
-
-### Frontend Web
-
-Camada de apresentação da aplicação, acessada através do navegador.
-
-Será responsável por:
-
-- exibir informações;
-- coletar dados;
-- realizar autenticação;
-- cadastrar produtos;
-- registrar entradas e saídas;
-- consultar estoque;
-- acessar relatórios;
-- enviar documentos;
-- consultar notas.
-
-O frontend se comunicará com o backend através de requisições HTTP/HTTPS.
-
-### Backend API
-
-Componente responsável pela lógica de negócio da aplicação.
-
-Será responsável por:
-
-- autenticação;
-- autorização;
-- validação de tokens;
-- validação dos dados recebidos;
-- controle de permissões;
-- registro das movimentações de estoque;
-- gerenciamento de documentos;
-- geração de relatórios;
-- comunicação com o banco de dados.
-
-## Banco de Dados PostgreSQL
-
-Componente responsável pelo armazenamento persistente das informações do sistema.
-
-Entre os dados armazenados estão:
-
-- usuários;
-- produtos;
-- categorias;
-- entradas;
-- saídas;
-- movimentações;
-- valores;
-- informações de produção interna;
-- notas;
-- permissões;
-- registros de auditoria.
-
-## Armazenamento de Documentos
-
-Componente responsável pelo armazenamento dos arquivos enviados para o sistema.
-
-Podem ser armazenados:
-
-- notas;
-- comprovantes;
-- documentos relacionados ao recebimento de alimentos;
-- documentos da produção interna;
-- outros arquivos administrativos.
-
----
-
-# 4. Análise de Ameaças — STRIDE
-
-## 4.1 S — Spoofing (Falsificação de Identidade)
-
-Ocorre quando um agente malicioso consegue se passar por outro usuário ou sistema, geralmente com o objetivo de obter acesso não autorizado.
-
-| Ameaça | Componente Impactado | Mitigação |
-|---|---|---|
-| Acesso utilizando credenciais roubadas | Usuário | Armazenamento seguro de senhas, bloqueio após tentativas inválidas e autenticação segura |
-| Uso de sessão ou token roubado | Frontend / Backend | Tokens com expiração, HTTPS e armazenamento seguro |
-| Uso de token expirado | Backend API | Verificar a validade e expiração do token em todas as requisições protegidas |
-| Uso de token adulterado | Backend API | Validar assinatura do token antes de aceitar a requisição |
-| Tentativas automatizadas de login | Backend API | Rate limiting e bloqueio temporário após múltiplas tentativas |
-| Usuário se passando por outro perfil | Backend API | Validação do usuário autenticado e das permissões associadas ao token |
-
----
-
-## 4.2 T — Tampering (Manipulação de Dados)
-
-Envolve a modificação não autorizada de informações em trânsito ou armazenadas no sistema.
-
-| Ameaça | Componente Impactado | Mitigação |
-|---|---|---|
-| Alteração de dados enviados pelo frontend | Backend API | Validar todas as informações recebidas no backend |
-| Manipulação da quantidade de produtos | Backend API | Aplicar regras de negócio e validar valores mínimos e máximos |
-| Registro de quantidade negativa | Backend API | Rejeitar valores inválidos |
-| Alteração manual do valor de um produto | Backend API | Validar permissões e regras de negócio |
-| Alteração de ID na requisição | Backend API | Validar existência do recurso e autorização do usuário |
-| SQL Injection | Backend / Banco de Dados | Utilizar queries parametrizadas, prepared statements ou ORM |
-| Manipulação de movimentações já registradas | Banco de Dados | Controle de acesso, logs e auditoria |
-| Alteração indevida de notas | Backend / Documentos | Controle de permissões e registro das alterações |
-| Substituição de arquivo armazenado | Armazenamento de Documentos | Utilizar identificadores únicos, controle de acesso e auditoria |
-| Path Traversal | Armazenamento de Documentos | Validar nomes de arquivos e impedir caminhos manipulados |
-
----
-
-## 4.3 R — Repudiation (Repúdio)
-
-Refere-se à situação em que um usuário nega ter realizado determinada ação devido à ausência de registros ou evidências suficientes.
-
-| Ameaça | Componente Impactado | Mitigação |
-|---|---|---|
-| Usuário negar que registrou uma entrada | Backend / Banco | Registrar usuário, data e horário |
-| Usuário negar que registrou uma saída | Backend / Banco | Criar logs de auditoria |
-| Nutricionista negar que validou uma nota | Backend / Documentos | Registrar responsável, data e horário da validação |
-| Usuário negar alteração de produto | Banco de Dados | Registrar histórico de alterações |
-| Exclusão de informação sem rastreabilidade | Backend / Banco | Utilizar logs de exclusão e, quando aplicável, exclusão lógica |
-| Falta de rastreabilidade nas requisições | Backend API | Registrar ID do usuário, ação, timestamp e identificador da requisição |
-
-Os logs não deverão armazenar informações sensíveis como:
-
-- senhas;
-- tokens completos;
-- chaves privadas;
-- credenciais do banco.
-
----
-
-## 4.4 I — Information Disclosure (Divulgação de Informações)
-
-Ocorre quando dados são expostos a usuários ou sistemas que não deveriam possuir acesso.
-
-| Ameaça | Componente Impactado | Mitigação |
-|---|---|---|
-| Acesso a página administrativa digitando a URL | Frontend / Backend | Validar permissões no backend |
-| Acesso direto a documentos sem autorização | Backend / Armazenamento | Exigir autenticação e autorização antes do download |
-| Alteração de ID na URL para acessar outro registro | Backend API | Validar autorização sobre cada recurso |
-| IDOR | Backend API | Verificar se o usuário possui acesso ao recurso solicitado |
-| Exposição de token na URL | Frontend | Nunca transmitir tokens através de query string |
-| Senhas armazenadas em texto puro | Banco de Dados | Utilizar hash seguro com salt |
-| Banco de dados exposto publicamente | Banco de Dados | Restringir acesso por rede |
-| Exposição de mensagens internas de erro | Backend API | Retornar mensagens genéricas e registrar detalhes apenas nos logs |
-| Exposição de diretórios | Servidor / Armazenamento | Impedir listagem de diretórios e acesso direto |
-| Vazamento de documentos | Armazenamento | Controle de acesso, validação de autorização e proteção dos arquivos |
-
-Um cenário especialmente importante para este sistema é o **Forced Browsing**, no qual um usuário tenta acessar manualmente rotas que não deveriam estar disponíveis para seu perfil.
-
-Exemplo:
-
-```text
-/admin
-/admin/usuarios
-/documentos/10
-/estoque/movimentacoes/25
+    S --> F
+    S --> B
+    S --> D
 ```
 
-A ausência de um botão na interface não deve ser considerada uma medida de segurança.
+O diagrama representa as seguintes fronteiras de confiança:
 
-A autorização deverá ser realizada obrigatoriamente no backend.
+- comunicação entre o navegador do usuário e a aplicação;
+- comunicação entre frontend e backend;
+- comunicação entre backend e Google OAuth/OIDC;
+- comunicação entre backend e banco de dados;
+- comunicação entre GitHub Actions, registro de imagens e servidor;
+- separação entre os ambientes de desenvolvimento e produção.
 
----
+## 3. Identificação dos Componentes do Sistema
 
-## 4.5 D — Denial of Service (Negação de Serviço)
+A modelagem de ameaças do sistema **Gestão de Refeitório** inicia-se com a identificação dos principais elementos de sua arquitetura.
 
-São ações que podem tornar a aplicação indisponível ou degradar seu funcionamento.
+- **Usuários:** representam os perfis que utilizam o sistema. Os perfis existentes são `ADMIN`, `NUTRICIONISTA` e `COZINHA`.
 
-| Ameaça | Componente Impactado | Mitigação |
+- **Frontend Web:** aplicação desenvolvida com Next.js, React e TypeScript. É responsável por apresentar as telas, iniciar o login com Google, armazenar informações da sessão e enviar requisições para a API.
+
+- **Backend API:** aplicação Spring Boot responsável pelas regras de negócio, validação dos dados, autenticação, autorização por perfil, movimentações de estoque e acesso ao banco.
+
+- **Google OAuth/OIDC:** serviço externo utilizado para validar a identidade institucional do usuário. O frontend recebe um ID Token e o envia ao backend, que verifica sua autenticidade e audiência.
+
+- **Banco de Dados PostgreSQL:** armazenamento persistente de usuários, produtos, locais de armazenamento, movimentações, notas e fotos anexadas.
+
+- **Flyway:** ferramenta responsável por criar e evoluir o schema do banco por meio de migrations versionadas.
+
+- **GitHub Actions:** plataforma utilizada para executar testes, análises de segurança, build das imagens e deploy.
+
+- **GitHub Container Registry:** registro no qual são publicadas as imagens verificadas do frontend e backend.
+
+- **Servidor de Aplicação:** host que executa frontend, backend e PostgreSQL utilizando Docker Compose.
+
+- **Fluxo Request:** requisições enviadas pelo frontend para o backend, contendo JWT, parâmetros, dados de estoque e arquivos.
+
+- **Fluxo Response:** respostas retornadas pelo backend, contendo dados do usuário, produtos, movimentações e mensagens de erro.
+
+## 4. Análise de Ameaças — STRIDE
+
+### 4.1. S — Spoofing (Falsificação de Identidade)
+
+Ocorre quando um agente malicioso tenta se passar por outro usuário, serviço ou componente para obter acesso não autorizado.
+
+| Ameaça | Componente impactado | Mitigação |
 |---|---|---|
-| Grande quantidade de requisições simultâneas | Backend API | Rate limiting e monitoramento |
-| Muitas tentativas de login | Backend API | Limitar tentativas e aplicar bloqueio temporário |
-| Upload de arquivos muito grandes | Backend / Armazenamento | Definir limite máximo de tamanho |
-| Upload repetitivo de arquivos | Backend / Armazenamento | Limitar frequência de uploads |
-| Consultas muito pesadas | Banco de Dados | Utilizar índices, paginação e otimização de queries |
-| Geração repetitiva de relatórios | Backend API | Limitar chamadas e otimizar consultas |
-| Grande número de usuários simultâneos | Aplicação | Realizar testes de carga |
-| Consumo excessivo de recursos do banco | Banco de Dados | Monitoramento e limites de conexão |
+| Utilização de um ID Token falso ou emitido para outra aplicação | Google OAuth/OIDC e Backend API | Validar assinatura, audiência, emissor e expiração do ID Token |
+| Acesso de usuário não cadastrado | Backend API | Emitir JWT somente para usuários previamente cadastrados e ativos |
+| Criação de JWT falso | Backend API | Utilizar segredo forte, exclusivo por ambiente e armazenado fora do código-fonte |
+| Uso do segredo JWT de exemplo em produção | Backend API | Impedir a inicialização da aplicação quando `JWT_SECRET` não estiver configurado |
+| Roubo do JWT armazenado no navegador | Frontend Web | Migrar o token para cookie `HttpOnly`, `Secure` e `SameSite`; aplicar Content Security Policy |
+| Reutilização de JWT roubado | Backend API | Reduzir a validade do token, implementar revogação e consultar o estado ativo do usuário |
+| Usuário desativado continuar acessando o sistema | Backend API | Consultar o usuário no banco durante a autenticação da requisição e aceitar somente usuários ativos |
+| Falsificação da identidade do servidor | Frontend Web e Backend API | Utilizar HTTPS com certificado válido e impedir acesso por conexões inseguras |
 
-O **k6** poderá ser utilizado para testes de carga e avaliação do comportamento da aplicação sob diferentes volumes de requisição.
+***
 
----
+### 4.2. T — Tampering (Manipulação de Dados)
 
-## 4.6 E — Elevation of Privilege (Elevação de Privilégio)
+Envolve a alteração não autorizada de informações durante o transporte, processamento ou armazenamento.
+
+| Ameaça | Componente impactado | Mitigação |
+|---|---|---|
+| Manipulação do JavaScript ou do estado do frontend | Frontend Web | Manter todas as decisões de autorização no backend e aplicar Content Security Policy |
+| Alteração do perfil pelo navegador | Frontend Web | Ignorar o perfil informado pelo cliente e utilizar o perfil salvo no banco |
+| Manipulação do PIN disponível no frontend | Frontend Web | Remover PINs e mecanismos de elevação de perfil implementados no cliente |
+| Modificação de parâmetros de produtos e movimentações | Request | Validar DTOs, tipos, limites, IDs e regras de negócio no backend |
+| Registro de saída superior ao saldo disponível | Backend API e Banco de Dados | Validar o saldo dentro de uma transação e impedir saldo negativo |
+| Alteração de requisições durante o transporte | Fluxo Request | Utilizar HTTPS com TLS em todos os ambientes compartilhados |
+| Manipulação da resposta do backend | Fluxo Response | Utilizar HTTPS e não tomar decisões críticas exclusivamente no frontend |
+| Injeção ou modificação direta no banco | Banco PostgreSQL | Utilizar JPA, consultas parametrizadas, usuário de banco com menor privilégio e acesso por rede restrita |
+| Alteração manual do schema | Banco PostgreSQL | Controlar o schema exclusivamente por migrations Flyway revisadas |
+| Upload de arquivo com `Content-Type` falsificado | Backend API | Validar assinatura binária, tentar decodificar a imagem e aceitar somente JPEG ou PNG válidos |
+| Substituição indevida de foto de movimentação | Backend API | Verificar autenticação, perfil e associação entre usuário e movimentação |
+| Alteração de imagem de container | GitHub Container Registry | Usar tags imutáveis, restringir permissão de publicação, gerar SBOM e assinar imagens |
+| Modificação maliciosa dos workflows | GitHub Actions | Proteger branches, exigir revisão e limitar permissões dos workflows |
+
+***
+
+### 4.3. R — Repudiation (Repúdio)
+
+Refere-se à possibilidade de um usuário negar uma ação realizada quando não existem registros suficientes para comprovar sua autoria.
+
+| Ameaça | Componente impactado | Mitigação |
+|---|---|---|
+| Usuário negar que registrou entrada ou saída | Backend API | Registrar usuário responsável, data, tipo, quantidade, produto e local |
+| Administrador negar que cadastrou ou desativou um usuário | Backend API | Criar trilha de auditoria para operações administrativas |
+| Usuário negar alteração na unidade de medida | Backend API | Registrar valor anterior, novo valor, responsável e timestamp |
+| Falta de rastreabilidade entre requisições e logs | Backend API | Adicionar identificador único de correlação às requisições |
+| Logs serem alterados ou apagados | Servidor de Aplicação | Centralizar logs, restringir acesso e definir política de retenção |
+| Desenvolvedor negar mudança na esteira | GitHub Actions | Proteger branches, exigir Pull Request e preservar histórico de commits e execuções |
+| Operador negar um deploy | GitHub Actions e Servidor | Utilizar GitHub Environments, aprovações e registros automáticos de deployment |
+| Falta de identificação da versão implantada | Servidor de Aplicação | Registrar tag imutável da imagem e commit correspondente |
+
+***
+
+### 4.4. I — Information Disclosure (Divulgação de Informações)
+
+Envolve a exposição de informações sensíveis para pessoas ou sistemas não autorizados.
+
+| Ameaça | Componente impactado | Mitigação |
+|---|---|---|
+| Exposição do JWT por vulnerabilidade XSS | Frontend Web | Utilizar cookie `HttpOnly`, aplicar CSP e evitar renderização de HTML não confiável |
+| Exposição de dados pessoais no navegador | Frontend Web | Armazenar somente os dados necessários e remover informações ao encerrar a sessão |
+| Vazamento de JWT, ID Token ou segredo em logs | Backend API | Nunca registrar tokens, segredos ou headers de autenticação |
+| Vazamento de e-mails e dados pessoais em excesso | Backend API | Aplicar minimização, mascaramento e política de retenção de logs |
+| Exposição de detalhes internos em mensagens de erro | Fluxo Response | Retornar mensagens genéricas e não expor stack trace, SQL ou caminhos internos |
+| Exposição da documentação completa da API | Swagger/OpenAPI | Restringir Swagger em produção por autenticação, rede ou profile |
+| Vazamento por banco exposto publicamente | Banco PostgreSQL | Manter o banco em rede privada e não publicar a porta 5432 em produção |
+| Acesso indevido às fotos armazenadas | Banco PostgreSQL e Backend API | Exigir autenticação, controlar autorização e criptografar backups |
+| Interceptação de dados em trânsito | Request e Response | Utilizar HTTPS em todo o percurso |
+| Exposição de segredos no repositório | GitHub | Utilizar GitHub Secrets, `.env` fora do versionamento e scan de segredos |
+| Exposição de chaves SSH | GitHub Actions | Armazenar em Environment Secrets, restringir acesso e realizar rotação |
+| Exposição de segredos em variáveis `NEXT_PUBLIC_*` | Frontend Web | Nunca armazenar segredos em variáveis públicas incluídas no bundle |
+
+***
+
+### 4.5. D — Denial of Service (Negação de Serviço)
+
+São ações que tornam o sistema lento ou indisponível para usuários legítimos.
+
+| Ameaça | Componente impactado | Mitigação |
+|---|---|---|
+| Grande volume de requisições à API | Backend API | Aplicar rate limiting, limites no proxy reverso e monitoramento |
+| Requisições repetidas ao endpoint de login | Google OAuth/OIDC e Backend API | Limitar requisições por IP e usuário, além de registrar comportamento suspeito |
+| Upload repetido de arquivos | Backend API e Banco PostgreSQL | Manter limite de 5 MB, aplicar quota e rate limiting |
+| Arquivo excessivamente grande | Backend API | Rejeitar uploads acima do limite antes de processar ou persistir |
+| Consultas pesadas ou sem índice | Banco PostgreSQL | Criar índices, paginar resultados e monitorar consultas lentas |
+| Esgotamento de conexões do banco | Backend API e PostgreSQL | Configurar pool, timeout e limites de conexão |
+| Preenchimento do disco por fotos, logs ou imagens | Servidor de Aplicação | Monitorar disco, aplicar retenção e armazenar arquivos em serviço apropriado |
+| Falha do PostgreSQL | Banco PostgreSQL | Configurar health check, backup, monitoramento e procedimento de restauração |
+| Imagem vulnerável derrubar o serviço | Containers | Verificar imagens com Trivy antes da publicação |
+| Deploy simultâneo ou concorrente | GitHub Actions | Utilizar grupos de concorrência e cancelar execuções antigas quando seguro |
+| Ataque distribuído contra os serviços expostos | Servidor de Aplicação | Utilizar firewall, proxy reverso, TLS, rate limiting e proteção de borda |
+
+***
+
+### 4.6. E — Elevation of Privilege (Elevação de Privilégio)
 
 Ocorre quando um usuário obtém permissões superiores às que deveria possuir.
 
-| Ameaça | Componente Impactado | Mitigação |
+| Ameaça | Componente impactado | Mitigação |
 |---|---|---|
-| Usuário comum acessar funcionalidade administrativa | Backend API | Implementar RBAC e validação de permissões |
-| Alteração de informações no frontend para exibir botão administrativo | Frontend | Nunca confiar no frontend para controle de acesso |
-| Alteração do perfil através do payload | Backend API | Ignorar campos de privilégio não autorizados |
-| Alteração de ID para editar registro sem permissão | Backend API | Validar autorização sobre o recurso |
-| Usuário comum cadastrar administrador | Backend API | Restringir endpoint a perfis administrativos |
-| Usuário alterar sua própria role | Backend API | Impedir alteração de permissões pelo próprio usuário |
-| Usuário acessar rota protegida digitando a URL | Backend API | Validar autorização em todas as rotas protegidas |
+| Alteração do DOM para acessar funções administrativas | Frontend Web | Realizar autorização no backend e nunca confiar no estado da interface |
+| Uso do PIN mestre para simular perfil privilegiado | Frontend Web | Remover o PIN estático e qualquer alteração local de perfil |
+| Usuário `COZINHA` cadastrar produtos | Backend API | Exigir `NUTRICIONISTA` por meio de `@PreAuthorize` |
+| Usuário não administrador gerenciar usuários | Backend API | Exigir perfil `ADMIN` em todos os endpoints de usuários |
+| Endpoint novo ser publicado sem regra de autorização | Backend API | Tornar a revisão de RBAC obrigatória e criar testes positivos e negativos |
+| Cliente enviar perfil privilegiado no payload | Backend API | Utilizar o perfil persistido no banco e ignorar alegações do cliente |
+| Usuário inativo manter acesso | Backend API | Consultar o estado atual do usuário em cada autenticação |
+| Container comprometido obter privilégio de root | Containers | Executar frontend e backend com usuários não privilegiados |
+| Workflow comprometido publicar imagem maliciosa | GitHub Actions | Aplicar menor privilégio, proteger branches e exigir revisão |
+| Chave SSH do deploy permitir acesso irrestrito | Servidor de Aplicação | Usar usuário exclusivo, chave exclusiva e permissões mínimas |
+| Alteração não autorizada de secrets ou environments | GitHub | Restringir administradores, exigir revisores e auditar mudanças |
 
----
+***
 
-# 5. Ameaças Prioritárias
+## 5. Conclusão
 
-Com base na análise STRIDE, algumas ameaças deverão receber prioridade durante o desenvolvimento.
+A modelagem de ameaças realizada com base na metodologia STRIDE permitiu identificar os principais riscos relacionados à autenticação, autorização, manipulação de dados, armazenamento, disponibilidade e entrega contínua do sistema **Gestão de Refeitório**.
 
-| ID | Ameaça | Categoria STRIDE | Prioridade |
-|---|---|---|---|
-| AME-01 | Acesso administrativo pela URL | Information Disclosure / Elevation of Privilege | Alta |
-| AME-02 | Alteração de ID para acessar outro recurso | Information Disclosure / Elevation of Privilege | Alta |
-| AME-03 | Uso de token inválido ou adulterado | Spoofing | Crítica |
-| AME-04 | Elevação indevida de privilégio | Elevation of Privilege | Crítica |
-| AME-05 | SQL Injection | Tampering | Crítica |
-| AME-06 | Manipulação de quantidade de estoque | Tampering | Alta |
-| AME-07 | Upload de arquivo malicioso | Tampering | Alta |
-| AME-08 | Download de documento sem autorização | Information Disclosure | Alta |
-| AME-09 | Dependência com vulnerabilidade crítica | Tampering / Elevation of Privilege | Crítica |
-| AME-10 | Sobrecarga da API | Denial of Service | Média/Alta |
-| AME-11 | Falta de auditoria nas movimentações | Repudiation | Média |
-| AME-12 | Vazamento de informações através de logs | Information Disclosure | Alta |
+A arquitetura já possui controles importantes, como autenticação com Google, JWT assinado, validação de usuários ativos, autorização por perfil no backend, validação de DTOs, migrations Flyway, testes de integração, scans de segurança, imagens verificadas e rollback automático de aplicação.
 
----
+Entretanto, foram identificados pontos que precisam ser priorizados:
 
-# 6. Validação das Ameaças
+- remover o PIN mestre do frontend;
+- retirar o JWT do `localStorage`;
+- eliminar o segredo JWT padrão;
+- parametrizar CORS e URLs por ambiente;
+- utilizar HTTPS e proxy reverso;
+- reforçar a validação dos arquivos enviados;
+- implementar rate limiting;
+- criar trilha de auditoria persistente;
+- automatizar backup e testar restauração;
+- adotar migrations compatíveis com rollback;
+- assinar imagens e gerar SBOM.
 
-As ameaças identificadas deverão ser validadas através de testes durante o desenvolvimento.
-
-O processo poderá seguir o seguinte fluxo:
-
-```text
-Identificação da ameaça
-        ↓
-       STRIDE
-        ↓
-Definição do cenário de teste
-        ↓
-Execução do teste
-        ↓
-Vulnerabilidade encontrada?
-        ↓
-       Sim
-        ↓
-Classificação da severidade
-        ↓
-       CVSS
-        ↓
-Correção / Mitigação
-```
-
-A identificação de uma ameaça não significa necessariamente que exista uma vulnerabilidade implementada.
-
-O **CVSS** deverá ser utilizado somente após a confirmação de uma vulnerabilidade real.
-
----
-
-# 7. Classificação de Vulnerabilidades com CVSS
-
-O **Common Vulnerability Scoring System (CVSS)** será utilizado para classificar a severidade das vulnerabilidades encontradas.
-
-| Pontuação CVSS | Severidade |
-|---|---|
-| 0.0 | Nenhuma |
-| 0.1 – 3.9 | Baixa |
-| 4.0 – 6.9 | Média |
-| 7.0 – 8.9 | Alta |
-| 9.0 – 10.0 | Crítica |
-
-Durante a análise deverão ser considerados fatores como:
-
-- possibilidade de exploração pela rede;
-- complexidade do ataque;
-- necessidade de autenticação;
-- privilégios necessários;
-- interação do usuário;
-- impacto na confidencialidade;
-- impacto na integridade;
-- impacto na disponibilidade.
-
----
-
-# 8. Ferramentas de Apoio à Segurança
-
-## 8.1 Horusec
-
-O **Horusec** poderá ser utilizado para análise estática de segurança do código-fonte.
-
-Poderá auxiliar na identificação de:
-
-- secrets expostos;
-- credenciais no código;
-- configurações inseguras;
-- padrões de código potencialmente vulneráveis.
-
----
-
-## 8.2 Dependabot
-
-O projeto utilizará o **GitHub Dependabot** para monitoramento das dependências utilizadas pela aplicação.
-
-Serão utilizados:
-
-- Dependabot Alerts;
-- Dependabot Security Updates;
-- Dependabot Version Updates;
-- monitoramento de dependências npm;
-- monitoramento das imagens Docker.
-
-Será estabelecido como critério de segurança:
-
-> **A branch principal do projeto deverá possuir zero vulnerabilidades críticas abertas identificadas pelo Dependabot.**
-
-O arquivo de configuração será mantido em:
-
-```text
-.github/dependabot.yml
-```
-
-Vulnerabilidades críticas deverão ser corrigidas antes da aprovação da versão.
-
----
-
-## 8.3 k6
-
-O **k6** poderá ser utilizado para testes de carga.
-
-Os testes poderão avaliar:
-
-- quantidade de usuários simultâneos;
-- tempo de resposta;
-- taxa de erro;
-- estabilidade da API;
-- comportamento do banco de dados;
-- desempenho em operações críticas.
-
-O k6 será utilizado como ferramenta de validação de desempenho e disponibilidade, e não como mecanismo direto de prevenção contra DDoS.
-
----
-
-# 9. Matriz de Rastreabilidade de Ameaças
-
-A seguinte matriz poderá ser utilizada para acompanhar a validação das ameaças identificadas.
-
-| ID | Ameaça | STRIDE | Teste | Ferramenta | Status | CVSS |
-|---|---|---|---|---|---|---|
-| AME-01 | Acesso administrativo pela URL | I / E | Teste de autorização | Manual/API | Pendente | - |
-| AME-02 | IDOR | I / E | Alteração de ID | Manual/API | Pendente | - |
-| AME-03 | Token adulterado | S | Manipulação de token | API | Pendente | - |
-| AME-04 | Elevação de privilégio | E | Alteração de role/payload | Manual/API | Pendente | - |
-| AME-05 | SQL Injection | T | Payload malicioso | Horusec + Testes | Pendente | - |
-| AME-06 | Manipulação da quantidade | T | Alteração do payload | API | Pendente | - |
-| AME-07 | Upload inseguro | T | Upload de arquivo inválido | Manual | Pendente | - |
-| AME-08 | Documento sem autorização | I | Alteração de ID/URL | API | Pendente | - |
-| AME-09 | Dependência vulnerável | T / E | Scan de dependências | Dependabot | Pendente | - |
-| AME-10 | Sobrecarga da API | D | Teste de carga | k6 | Pendente | - |
-| AME-11 | Falta de auditoria | R | Verificação de logs | Manual | Pendente | - |
-| AME-12 | Vazamento nos logs | I | Inspeção de logs | Manual/Horusec | Pendente | - |
-
-O campo **CVSS** deverá ser preenchido apenas quando uma vulnerabilidade real for encontrada.
-
----
-
-# 10. Conclusão
-
-A modelagem de ameaças realizada com base na metodologia STRIDE permite identificar antecipadamente riscos de segurança relacionados ao **Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim**.
-
-A análise considera riscos associados à autenticação, autorização, manipulação de dados, movimentações de estoque, armazenamento de documentos, disponibilidade da aplicação e controle de privilégios.
-
-A identificação dessas ameaças permite que medidas preventivas sejam incorporadas desde as etapas iniciais do desenvolvimento, reduzindo a possibilidade de acessos não autorizados, vazamento de informações, manipulação indevida dos dados e indisponibilidade da aplicação.
-
-Complementarmente, ferramentas como **Horusec**, **Dependabot** e **k6** poderão apoiar a validação da segurança durante o desenvolvimento.
-
-As vulnerabilidades efetivamente identificadas deverão ser avaliadas utilizando o **CVSS**, permitindo definir a severidade e priorizar as correções.
-
-A modelagem deverá ser revisada sempre que houver alterações significativas na arquitetura, nos fluxos de dados ou nas funcionalidades da aplicação.
+A modelagem deverá ser atualizada sempre que houver mudanças relevantes na arquitetura, nos fluxos de autenticação, nos perfis de acesso, no modelo de dados, nos tipos de arquivos aceitos ou na infraestrutura de implantação.

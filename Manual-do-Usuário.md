@@ -336,21 +336,20 @@ O menu lateral exibe um selo vermelho com a contagem total de alertas pendentes,
 
 Acessada pela rota `/usuarios`, esta tela é exclusiva para administradores de tecnologia e coordenação do campus.
 
-<img src="https://github.com/user-attachments/assets/d51c4a7c-28a8-4f7d-bf3a-595e31f3babb" alt="Tela de admin " width="800" />
+<img src="https://github.com/user-attachments/assets/874f55f8-6f48-4b56-b0f9-f20ed041922a" alt="Tela de admin" width="800" />
 
 ### Funcionalidades do Administrador:
 1. **Cadastro de Usuário:** Formulário para vincular o e-mail Google institucional do servidor, definindo nome completo e perfil atribuído (*COZINHA*, *NUTRICIONISTA* ou *ADMIN*).
 
-<img src="https://github.com/user-attachments/assets/edd41154-bd64-4f5d-8e04-078468af2ad6" alt="Tela de cadastrar usuario" width="800" />
+<img src="https://github.com/user-attachments/assets/cd68b29b-e9e4-4c02-bd6d-6aeacdf200f6" alt="Tela de alertas" width="800" />
 
 2. **Edição de Perfil:** Alteração de cargos e responsabilidades de operadores existentes.
 
-<img src="https://github.com/user-attachments/assets/0ec5e7eb-bddc-4453-be62-950909aed664" alt="Tela de edicao de usuario" width="800" />
-
+<img src="https://github.com/user-attachments/assets/9725f9aa-64bd-4307-aed9-dc2662b0c6a5" alt="Tela de alertas" width="800" />
 
 3. **Desativação de Acesso:** Desativação de contas de servidores transferidos ou desligados sem perda do histórico de movimentações anteriores realizadas por eles.
 
-<img src="https://github.com/user-attachments/assets/11e9123d-da73-4c8a-afb4-470f8bbe0401" alt="Tela de exclusao de usuario" width="800" />
+<img src="https://github.com/user-attachments/assets/a747f062-7b19-459c-be51-7e15bedf395f" alt="Tela de alertas" width="800" />
 
 ---
 

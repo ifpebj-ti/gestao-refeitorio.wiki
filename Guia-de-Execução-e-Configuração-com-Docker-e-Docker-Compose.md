@@ -12,7 +12,7 @@ O projeto também possui configurações específicas para desenvolvimento local
 
 > Nesta versão, a integração com provedor externo de autenticação não faz parte do escopo. O sistema deve permanecer em ambiente controlado até que o mecanismo definitivo de login seja implementado e validado.
 
-## 📦 Pré-requisitos
+##  Pré-requisitos
 
 Antes de iniciar, verifique se as seguintes ferramentas estão instaladas:
 
@@ -30,7 +30,7 @@ docker compose version
 
 No Windows, o Docker Desktop deve estar com o status `Engine running`.
 
-## 📁 Estrutura de Pastas Esperada
+##  Estrutura de Pastas Esperada
 
 ```text
 gestao-refeitorio/
@@ -63,7 +63,7 @@ gestao-refeitorio/
 └── docker-compose.prod.yml
 ```
 
-## 🌐 Dockerfile do Frontend
+##  Dockerfile do Frontend
 
 O frontend utiliza build em múltiplas etapas. A primeira etapa instala as dependências e gera o build de produção. A segunda executa a aplicação com um usuário não privilegiado.
 
@@ -170,7 +170,7 @@ Construção manual:
 docker build -t gestao-refeitorio-backend:local backend
 ```
 
-## 🔑 Variáveis de Ambiente
+##  Variáveis de Ambiente
 
 Antes de executar o Docker Compose, crie um arquivo `.env` na raiz do projeto.
 
@@ -201,7 +201,7 @@ JWT_SECRET=gere-um-segredo-aleatorio-com-alta-entropia
 NEXT_PUBLIC_API_URL=http://localhost:8080/api
 ```
 
-## ✅ Variáveis de Ambiente Necessárias
+##  Variáveis de Ambiente Necessárias
 
 | Variável | Descrição |
 |---|---|
@@ -347,7 +347,7 @@ dev-<12 primeiros caracteres do commit>
 
 O deploy automático utiliza a tag imutável `dev-<sha>`.
 
-## ⚙️ Configuração para Produção
+##  Configuração para Produção
 
 O arquivo `docker-compose.prod.yml` utiliza uma tag obrigatória para impedir deploy acidental sem uma versão definida.
 
@@ -400,7 +400,7 @@ Em produção:
 
 > O ambiente não deve ser disponibilizado publicamente enquanto o mecanismo definitivo de autenticação não estiver implementado.
 
-## 🚀 Executando o Projeto em Desenvolvimento
+##  Executando o Projeto em Desenvolvimento
 
 Com o `.env` configurado, execute:
 
@@ -440,7 +440,7 @@ docker compose down -v
 
 > O comando com `-v` apaga os dados do PostgreSQL. Utilize somente quando desejar reinicializar completamente o banco local.
 
-## 🚀 Executando o Ambiente Remoto de Desenvolvimento
+##  Executando o Ambiente Remoto de Desenvolvimento
 
 Defina a tag:
 
@@ -478,7 +478,7 @@ docker compose \
   down
 ```
 
-## 🚀 Executando o Ambiente de Produção
+##  Executando o Ambiente de Produção
 
 Defina uma versão imutável:
 
@@ -526,7 +526,7 @@ docker compose \
 
 > Não utilize `down -v` em produção. Essa opção remove o volume do PostgreSQL.
 
-## 🔐 Acesso ao GitHub Container Registry
+##  Acesso ao GitHub Container Registry
 
 Os ambientes remotos utilizam imagens armazenadas no GHCR.
 
@@ -561,7 +561,7 @@ docker pull ghcr.io/ifpebj-ti/gestao-refeitorio-frontend:<tag>
 
 No servidor de execução, utilize credencial somente de leitura.
 
-## 🗄️ Banco de Dados e Migrations
+##  Banco de Dados e Migrations
 
 O banco utiliza PostgreSQL 16.
 
@@ -596,18 +596,18 @@ Regras:
 - gerar backup antes de migrations destrutivas;
 - utilizar migrations compatíveis com rollback.
 
-## 🔍 Endereços dos Serviços
+##  Endereços dos Serviços
 
 Após iniciar o ambiente local:
 
-- 🌐 Frontend: `http://localhost:3000`
-- 🧠 Backend: `http://localhost:8080`
-- 📄 Swagger: `http://localhost:8080/swagger-ui.html`
-- 📄 OpenAPI: `http://localhost:8080/v3/api-docs`
-- ❤️ Health: `http://localhost:8080/actuator/health`
-- 🗄️ PostgreSQL: `localhost:5432`
+-  Frontend: `http://localhost:3000`
+-  Backend: `http://localhost:8080`
+-  Swagger: `http://localhost:8080/swagger-ui.html`
+-  OpenAPI: `http://localhost:8080/v3/api-docs`
+-  Health: `http://localhost:8080/actuator/health`
+-  PostgreSQL: `localhost:5432`
 
-## ❤️ Health Check
+##  Health Check
 
 Backend:
 
@@ -631,7 +631,7 @@ curl --fail http://127.0.0.1:3000/
 
 O script de deploy aguarda até 180 segundos para que os dois serviços fiquem disponíveis.
 
-## 📋 Consulta de Logs
+##  Consulta de Logs
 
 Todos os serviços:
 
@@ -666,7 +666,7 @@ docker compose \
   logs --tail=200 backend frontend db
 ```
 
-## 💾 Backup do PostgreSQL
+##  Backup do PostgreSQL
 
 Crie o diretório:
 
@@ -696,7 +696,7 @@ Os backups devem:
 - ser monitorados;
 - ter a restauração testada periodicamente.
 
-## ♻️ Restauração do PostgreSQL
+##  Restauração do PostgreSQL
 
 A restauração deve ser testada primeiro em ambiente isolado.
 
@@ -724,7 +724,7 @@ Depois da restauração:
 - confira produtos e movimentações;
 - acompanhe os logs.
 
-## ↩️ Rollback
+##  Rollback
 
 O script `scripts/deploy-remote.sh` registra a última tag implantada com sucesso.
 
@@ -816,7 +816,7 @@ IMAGE_TAG=1.0.0 docker compose \
   config
 ```
 
-## ⚠️ Resolução de Problemas
+##  Resolução de Problemas
 
 ### Docker não responde
 
@@ -925,7 +925,7 @@ Verifique:
 - espaço em disco;
 - compatibilidade da tag.
 
-## ☑️ Checklist de Execução
+##  Checklist de Execução
 
 Antes de subir o ambiente:
 
@@ -948,15 +948,15 @@ Depois de subir:
 - [ ] A tag correta está implantada.
 - [ ] O monitoramento está normal.
 
-## ☑️ Conclusão
+##  Conclusão
 
 Após a configuração e a inicialização dos serviços, a aplicação estará disponível nos seguintes endereços locais:
 
-- 🌐 Frontend: `http://localhost:3000`
-- 🧠 API: `http://localhost:8080/api`
-- 📄 Swagger/OpenAPI: `http://localhost:8080/swagger-ui.html`
-- ❤️ Health: `http://localhost:8080/actuator/health`
-- 🗄️ PostgreSQL: `localhost:5432`
+-  Frontend: `http://localhost:3000`
+-  API: `http://localhost:8080/api`
+-  Swagger/OpenAPI: `http://localhost:8080/swagger-ui.html`
+-  Health: `http://localhost:8080/actuator/health`
+-  PostgreSQL: `localhost:5432`
 
 Os ambientes remotos utilizam imagens verificadas e publicadas no GitHub Container Registry. O deploy é realizado com tags imutáveis, health checks e rollback automático.
 

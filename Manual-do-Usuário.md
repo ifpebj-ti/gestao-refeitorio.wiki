@@ -257,7 +257,7 @@ Para que o sistema identifique os ingredientes e exiba os quantitativos de forma
 Assim que o nutricionista clica em Salvar Alterações:
 
 - O mural público da TV (/tv) atualiza os pratos e porções automaticamente sem recarregar a tela.
-- A tela de Consumo Diário dos cozinheiros passa a exibir os itens salvos como meta planejada no cabeçalho da refeição.
+- Através da TV elas vão visualizar os aliemntos usados e quanitdades e dar baixa no sistema, registrando o consumo.
 
 ---
 

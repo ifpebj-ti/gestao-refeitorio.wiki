@@ -67,9 +67,7 @@ O operador da cozinha conta com uma interface otimizada para tablets, computador
 
 Esta tela permite que os cozinheiros e auxiliares registrem com rapidez e precisão a saída real de mercadorias utilizadas no preparo de cada refeição (Café da Manhã, Almoço e Jantar), com atualização imediata do estoque central.
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/2c647720-c5d5-46b7-b549-8ec81490c145" alt="Tela de Consumo diário" width="800" />
-</p>
+<img src="https://github.com/user-attachments/assets/2c647720-c5d5-46b7-b549-8ec81490c145" alt="Tela de Consumo diário" width="800" />
 
 #### Componentes da Tela:
 
@@ -86,9 +84,7 @@ Esta tela permite que os cozinheiros e auxiliares registrem com rapidez e precis
    - **Quantidade Utilizada:** Controle numérico composto por botão de diminuir (`-`), campo central para digitação direta do valor numérico e botão de aumentar (`+`).
    - **Botão Limpar Linha:** Botão com ícone `X` para zerar rapidamente o lançamento de um insumo específico preenchido por engano.
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/d6469e2a-f1a4-4895-aec4-9c1e2fb48bd6" alt="Tabela de Lançamento de Insumos" width="800" />
-</p>
+<img src="https://github.com/user-attachments/assets/d6469e2a-f1a4-4895-aec4-9c1e2fb48bd6" alt="Tabela de Lançamento de Insumos" width="800" />
 
 5. **Campo de Observações:** Espaço no rodapé para apontar eventuais sobras, reposições extraordinárias ou ocorrências do turno de preparo.
 6. **Barra Flutuante de Confirmação (Rodapé):**
@@ -97,9 +93,7 @@ Esta tela permite que os cozinheiros e auxiliares registrem com rapidez e precis
    - Botão **Limpar** para zerar todos os campos da tela de uma só vez.
    - Botão verde **Registrar Consumo** para envio da baixa.
 
-<p align="center">
   <img src="https://github.com/user-attachments/assets/8db21fbf-2755-48d5-aad2-49cde98a5c7e" alt="Barra Flutuante de Confirmação" width="800" />
-</p>
 
 ---
 

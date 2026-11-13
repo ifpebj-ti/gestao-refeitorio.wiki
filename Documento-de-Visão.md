@@ -151,8 +151,15 @@ Os seguintes pontos permanecem em aberto e serão detalhados ao longo do desenvo
 - Modelo de layout institucional para o relatório mensal, quando disponibilizado.
 - Prazo de retenção de documentos e movimentações no sistema.
 - Escopo e cronograma de implementação do controle de orçamento e do módulo de cardápio, priorizados para etapas posteriores do projeto.
+
 # 9. Conclusão
  
 O Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim centraliza e digitaliza o gerenciamento dos alimentos e produtos utilizados pela cozinha, contemplando controle de estoque por local de armazenamento, planejamento de cardápio, controle de validade e geração de relatórios. A autenticação via conta Google e o controle de acesso por perfis garantem que o uso do sistema seja seguro e adequado às responsabilidades de cada usuário.
  
 O desenvolvimento seguirá uma ordem de prioridade que privilegia inicialmente a autenticação, o cadastro de produtos e o controle de estoque, avançando em seguida para o controle de produção interna, validade e alertas, e por fim para o planejamento de cardápio, relatórios e controle financeiro.
+
+# 10. Protótipo de Interface (Figma)
+
+O esboço inicial das telas do sistema (baixa fidelidade), contemplando os perfis da plataforma, está disponível publicamente no Figma:
+
+- [Protótipo no Figma — Gestão Refeitório (Esboço de Baixa Fidelidade)](https://www.figma.com/design/4ndEJajgHfDGwRlFqvI7so/Gest%C3%A3o-Refeit%C3%B3rio---Esbo%C3%A7o-Baixa-Fidelidade?node-id=0-1&t=lGlpIrKxmdAmCb68-1)

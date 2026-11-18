@@ -57,7 +57,6 @@ Aqui você encontrará informações detalhadas sobre a estrutura do projeto, gu
 
 - [Análise de Concorrência](https://github.com/ifpebj-ti/gestao-refeitorio/wiki/An%C3%A1lise-de-Concorr%C3%AAncia)
 - [Checklist de Configuração Segura para Repositório e CI CD](https://github.com/ifpebj-ti/gestao-refeitorio/wiki/Checklist-de-Configura%C3%A7%C3%A3o-Segura-para-Reposit%C3%B3rio-e-CI-CD)
-- [Documentação API Externa (se precisar)](https://github.com/ifpebj-ti/gestao-refeitorio/wiki/Documenta%C3%A7%C3%A3o-API-Externa-(se-precisar))
 - [Documentação de Arquitetura](https://github.com/ifpebj-ti/gestao-refeitorio/wiki/Documenta%C3%A7%C3%A3o-de-Arquitetura)
 - [Documento de Modelagem de Dados](https://github.com/ifpebj-ti/gestao-refeitorio/wiki/Documento-de-Modelagem-de-Dados)
 - [Documento de Visão](https://github.com/ifpebj-ti/gestao-refeitorio/wiki/Documento-de-Vis%C3%A3o)

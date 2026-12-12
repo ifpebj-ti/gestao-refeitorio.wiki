@@ -24,6 +24,7 @@ Este documento é o guia oficial de operação do **Sistema de Gestão de Refeit
    - 4.6. [Central de Alertas Completa](#46-central-de-alertas-completa)
 5. [Área do Perfil Administrador (Gestão de Usuários)](#5-área-do-perfil-administrador-gestão-de-usuários)
 6. [Boas Práticas e Resolução de Problemas](#6-boas-práticas-e-resolução-de-problemas)
+7. [Limitações Conhecidas](#7-limitações-conhecidas)
 
 ---
 
@@ -373,6 +374,20 @@ Acessada pela rota `/usuarios`, esta tela é exclusiva para administradores de t
 
 4. **Como funciona o registro em fins de semana?**
    - Por se tratar de um refeitório escolar com atendimento regular em dias úteis, ao selecionar datas em finais de semana, o sistema ajusta o foco operacional para o dia letivo subsequente (Segunda-feira) ou para a Sexta-feira imediatamente anterior.
+
+## 7. Limitações Conhecidas
+
+- **Dependência de conexão com a internet:** o sistema exige conexão ativa com o servidor para consultar estoque, registrar entradas/saídas, salvar cardápios e sincronizar as telas de TV. Não há modo offline completo.
+- **Login com Google vs. Login Local:** o login institucional com Google depende de credenciais OAuth válidas e de o e-mail já estar previamente cadastrado e ativo por um administrador. Contas locais dependem do recebimento da senha gerada automaticamente por e-mail.
+- **Restrições por perfil (RBAC):**
+  - **Cozinha:** não pode cadastrar/editar insumos, registrar entradas, gerenciar notas, emitir relatórios ou editar o cardápio semanal; também não pode lançar consumo fora do dia útil corrente (em fins de semana, o sistema posiciona na segunda-feira letiva).
+  - **Nutricionista:** não acessa a tela de gestão de usuários nem configurações administrativas.
+  - **Admin:** focado em gestão de usuários e auditoria; não opera telas de estoque, consumo, notas ou relatórios.
+- **Contas anonimizadas:** por conformidade com a LGPD, contas anonimizadas não podem ser reativadas (o botão de reativação é ocultado e a API rejeita com `409 Conflict`).
+- **Exclusão de insumos:** insumos que já possuem saldo positivo ou histórico de movimentações não podem ser excluídos, preservando a integridade da auditoria.
+- **Limites de consulta e anexos:** consultas de relatórios respeitam janela máxima de período (até 366 dias) e anexos de notas/fotos seguem limites de formato e tamanho definidos pelo sistema.
+- **Telas de TV (`/tv` e `/tv/refeitorio`):** dependem do suporte do navegador ao modo tela cheia (`F11` / Fullscreen API) e atualizam automaticamente conforme o horário do dia (Café até 10:00, Almoço até 14:30, Jantar após 14:30). Em fins de semana, exibem o cardápio de referência de segunda-feira.
+- **Sugestões de fornecedores:** o autocomplete de fornecedores na tela de Estoque combina remetentes cadastrados no backend, histórico de movimentações e cache local do navegador (`localStorage`).
 
 ---
 *Documentação técnica homologada para o repositório oficial do IFPE Campus Belo Jardim.*

@@ -152,13 +152,33 @@ Os seguintes pontos permanecem em aberto e serão detalhados ao longo do desenvo
 - Prazo de retenção de documentos e movimentações no sistema.
 - Escopo e cronograma de implementação do controle de orçamento e do módulo de cardápio, priorizados para etapas posteriores do projeto.
 
-# 9. Conclusão
+# 9. Critérios de Sucesso
+
+O sucesso do Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim será avaliado com base em critérios objetivos relacionados aos objetivos, funcionalidades e regras de negócio definidos para o projeto.
+
+| Critério | Indicador de Sucesso | Relação com o Objetivo |
+|---|---|---|
+| Rastreabilidade das movimentações | 100% das movimentações registradas devem possuir identificação do produto, quantidade, tipo de movimentação, data e responsável, mantendo histórico consultável. | Garantir rastreabilidade das entradas e saídas de estoque. |
+| Integridade do estoque | O sistema deve impedir movimentações que resultem em saldo negativo de produto. | Manter o controle consistente das quantidades disponíveis. |
+| Controle por local de armazenamento | As movimentações e os saldos devem permitir identificar o local de armazenamento relacionado ao estoque. | Permitir acompanhamento das quantidades disponíveis nos diferentes locais. |
+| Controle de validade | Entradas com data de validade informada devem permanecer disponíveis para acompanhamento e geração dos alertas previstos pelo sistema. | Apoiar o controle de produtos perecíveis e reduzir o risco de vencimentos não identificados. |
+| Alertas de estoque | Produtos com saldo inferior à quantidade mínima cadastrada devem ser identificados pelo sistema como estoque baixo. | Apoiar o planejamento de reposição de produtos. |
+| Produção interna | Os recebimentos provenientes da produção interna devem registrar setor de origem, quantidade, data e responsável. | Garantir rastreabilidade dos alimentos produzidos internamente pelo campus. |
+| Planejamento de cardápio | O sistema deve permitir cadastrar ingredientes e quantidade por pessoa e calcular a projeção de consumo com base no número estimado de pessoas atendidas. | Apoiar o planejamento das refeições e a estimativa de consumo de insumos. |
+| Relatórios | O sistema deve disponibilizar relatórios consolidados contemplando as informações previstas no escopo e permitir sua exportação nos formatos definidos pelo projeto. | Centralizar informações e apoiar a tomada de decisão pela gestão. |
+| Controle de acesso | O acesso às funcionalidades deve respeitar os perfis previamente definidos para Administrador, Nutricionista e Cozinha. | Garantir que cada usuário tenha acesso compatível com suas responsabilidades. |
+| Segurança da aplicação | O processo de desenvolvimento e entrega não deve aceitar vulnerabilidades críticas ou altas identificadas pelos controles de segurança adotados pelo projeto. | Manter a aplicação em conformidade com os requisitos de infraestrutura e segurança. |
+| Disponibilidade das funcionalidades previstas | As funcionalidades incluídas no escopo do produto mínimo viável devem estar implementadas e disponíveis para uso ao final dos ciclos planejados. | Atender ao objetivo de entrega do produto mínimo viável nas frentes definidas pelo projeto. |
+
+O atendimento a esses critérios deverá ser verificado por meio de testes funcionais, testes automatizados, validações de segurança, demonstrações das funcionalidades e evidências registradas no processo de desenvolvimento do projeto.
+
+# 10. Conclusão
  
 O Sistema de Controle de Estoque da Cozinha do IFPE Campus Belo Jardim centraliza e digitaliza o gerenciamento dos alimentos e produtos utilizados pela cozinha, contemplando controle de estoque por local de armazenamento, planejamento de cardápio, controle de validade e geração de relatórios. A autenticação via conta Google e o controle de acesso por perfis garantem que o uso do sistema seja seguro e adequado às responsabilidades de cada usuário.
  
 O desenvolvimento seguirá uma ordem de prioridade que privilegia inicialmente a autenticação, o cadastro de produtos e o controle de estoque, avançando em seguida para o controle de produção interna, validade e alertas, e por fim para o planejamento de cardápio, relatórios e controle financeiro.
 
-# 10. Protótipo de Interface (Figma)
+# 11. Protótipo de Interface (Figma)
 
 O esboço inicial das telas do sistema (baixa fidelidade), contemplando os perfis da plataforma, está disponível publicamente no Figma:
 
